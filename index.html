@@ -4,460 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="crystalGGffa - serwer Minecraft. Dołącz do naszej społeczności!">
-<meta name="theme-color" content="#090817">
-<title>crystalGGffa | Minecraft Network</title>
-
+<title>SHOP | crystalGGffa</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#080611;
- color:white;
- font-family:Inter,Arial,sans-serif;
- overflow-x:hidden;
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080611;color:white;font-family:Inter,Arial}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-
-header{
- position:sticky;
- top:0;
- z-index:100;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:20px 7%;
- background:rgba(10,7,20,.94);
- backdrop-filter:blur(15px);
- border-bottom:1px solid #ffffff15;
-}
-.logo{
- font-family:Orbitron;
- font-size:23px;
- font-weight:900;
- color:#c58aff;
- text-shadow:0 0 20px #a34aff;
-}
-nav{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-nav a{
- font-size:13px;
- font-weight:800;
- color:#c9c1d5;
- transition:.2s;
-}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100b1b;border-bottom:1px solid #ffffff20}
+.logo{font:900 22px Orbitron;color:#c58aff;text-shadow:0 0 15px #a34aff}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:800;color:#c9c1d5}
 nav a:hover{color:#c58aff}
-.nav-discord{
- background:#8738df;
- padding:11px 17px;
- border-radius:8px;
- color:white!important;
-}
-
-.hero{
- min-height:650px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:90px 20px;
- background:
- radial-gradient(ellipse at 50% 40%,#7927c755,transparent 55%),
- radial-gradient(ellipse at 10% 90%,#39166c35,transparent 40%);
-}
-.hero-tag{
- border:1px solid #a34aff88;
- background:#a34aff18;
- padding:10px 18px;
- border-radius:30px;
- color:#d9b8ff;
- font-size:12px;
- font-weight:800;
- letter-spacing:2px;
- margin-bottom:25px;
-}
-.hero h1{
- font-family:Orbitron;
- font-size:clamp(42px,8vw,95px);
- font-weight:900;
- color:#d4a3ff;
- text-shadow:0 0 15px #a34aff,0 0 50px #7626c9;
- letter-spacing:3px;
-}
-.hero p{
- color:#b9aecb;
- max-width:650px;
- line-height:1.8;
- margin:22px auto 30px;
- font-size:16px;
-}
-.buttons{
- display:flex;
- justify-content:center;
- gap:15px;
- flex-wrap:wrap;
-}
-.btn{
- display:inline-block;
- padding:15px 25px;
- border-radius:10px;
- font-size:13px;
- font-weight:900;
- transition:.25s;
-}
-.btn:hover{transform:translateY(-4px)}
-.btn-main{
- background:linear-gradient(110deg,#7731d5,#bd68ff);
- box-shadow:0 5px 25px #923bea55;
-}
-.btn-secondary{
- border:1px solid #a34aff88;
- background:#ffffff08;
-}
-.btn-secondary:hover{background:#a34aff22}
-
-.section{
- padding:85px 7%;
- text-align:center;
-}
-.section-label{
- color:#b36aff;
- font-size:12px;
- font-weight:900;
- letter-spacing:3px;
-}
-.section h2{
- font-family:Orbitron;
- font-size:clamp(27px,4vw,40px);
- margin:13px 0;
- color:#e0c3ff;
-}
-.section-desc{
- color:#9991a9;
- line-height:1.8;
- max-width:650px;
- margin:0 auto;
-}
-.modes{background:#0d0918}
-.mode-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
- margin-top:45px;
-}
-.mode-card{
- position:relative;
- overflow:hidden;
- padding:30px 22px;
- min-height:280px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- background:linear-gradient(145deg,#241333,#100b19);
- border:1px solid #a34aff35;
- border-radius:18px;
- transition:.3s;
-}
-.mode-card:before{
- content:"";
- position:absolute;
- width:180px;
- height:180px;
- background:#a34aff;
- filter:blur(100px);
- opacity:.12;
- top:-80px;
-}
-.mode-card:hover{
- transform:translateY(-8px);
- border-color:#c58aff;
- box-shadow:0 15px 40px #9b42ff25;
-}
-.mode-icon{font-size:58px;margin-bottom:18px}
-.mode-card h3{
- font-family:Orbitron;
- font-size:18px;
- color:#dfc4ff;
- margin-bottom:12px;
-}
-.mode-card p{
- color:#aaa0ba;
- font-size:13px;
- line-height:1.7;
- min-height:45px;
-}
-.mode-link{
- display:inline-block;
- margin-top:20px;
- padding:12px 20px;
- border-radius:8px;
- background:linear-gradient(110deg,#7731d5,#b45aff);
- font-size:12px;
- font-weight:900;
- transition:.2s;
-}
-.mode-link:hover{filter:brightness(1.2)}
-
-.features{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
- margin-top:40px;
-}
-.feature{
- padding:28px 20px;
- border-radius:15px;
- background:#151020;
- border:1px solid #ffffff12;
-}
-.feature-icon{font-size:35px;margin-bottom:15px}
-.feature h3{
- font-family:Orbitron;
- font-size:15px;
- color:#d7b4ff;
- margin-bottom:10px;
-}
-.feature p{font-size:13px;color:#9991a9;line-height:1.7}
-
-.server{
- background:
- radial-gradient(ellipse at center,#782bc533,transparent 65%),
- #0d0918;
-}
-.ip-box{
- max-width:520px;
- margin:35px auto 0;
- padding:23px;
- background:#171020;
- border:1px solid #a34aff66;
- border-radius:15px;
-}
-.ip-title{
- color:#aaa0ba;
- font-size:12px;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-.ip-address{
- font-family:Orbitron;
- font-size:clamp(17px,4vw,25px);
- color:#d4a3ff;
- font-weight:900;
- overflow-wrap:anywhere;
-}
-.copy-btn{
- margin-top:18px;
- padding:13px 22px;
- border:0;
- border-radius:8px;
- background:#8738df;
- color:white;
- font-weight:900;
- cursor:pointer;
- transition:.2s;
-}
-.copy-btn:hover{background:#a34aff;transform:scale(1.04)}
-.copy-message{margin-top:12px;color:#c58aff;font-size:12px;min-height:15px}
-
-.discord{
- background:#111020;
-}
-.discord-box{
- max-width:750px;
- margin:35px auto 0;
- padding:45px 20px;
- border:1px solid #a34aff55;
- border-radius:20px;
- background:linear-gradient(145deg,#211333,#100b19);
-}
-.discord-box h3{
- font-family:Orbitron;
- font-size:25px;
- color:#d8b5ff;
- margin-bottom:15px;
-}
-.discord-box p{
- color:#aaa0ba;
- line-height:1.8;
- margin-bottom:25px;
-}
-
-footer{
- padding:30px 7%;
- text-align:center;
- background:#07050d;
- border-top:1px solid #ffffff12;
- color:#777085;
- font-size:12px;
-}
-footer span{color:#c58aff}
-
-@media(max-width:650px){
- header{padding:17px 5%;flex-direction:column;gap:17px}
- nav{justify-content:center;gap:15px}
- .hero{min-height:550px}
- .section{padding:65px 6%}
-}
+.hero{text-align:center;padding:75px 15px 45px;background:radial-gradient(ellipse at center,#852cff40,transparent 65%)}
+.hero h1{font:900 clamp(38px,7vw,68px) Orbitron;color:#d0a0ff;text-shadow:0 0 30px #a34aff}
+.hero p{color:#aaa0ba;margin-top:18px}
+.tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:25px 10px}
+.tabs button{background:#1b1229;color:white;border:1px solid #a34aff66;padding:13px 22px;border-radius:9px;cursor:pointer;font-weight:800}
+.tabs button.active,.tabs button:hover{background:#8738df}
+.grid{padding:20px 7% 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(145deg,#241333,#100b19);border:1px solid #ffffff20;border-radius:18px;padding:25px;text-align:center;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-7px);border-color:#b35aff;box-shadow:0 15px 40px #9b42ff30}
+.art{height:115px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle,#9c4dff35,transparent 70%)}
+.card h2{font:800 17px Orbitron;color:#dfc4ff;margin:12px 0}
+.desc{color:#aaa0ba;min-height:110px;line-height:1.9;font-size:13px}
+.price{font-weight:900;color:#c68aff;font-size:22px;margin:17px}
+.buy{display:inline-block;background:linear-gradient(110deg,#7731d5,#b45aff);padding:13px 20px;border-radius:9px;font-weight:900;font-size:12px}
+.buy:hover{filter:brightness(1.2)}
+.tag{position:absolute;top:13px;right:13px;background:#8738df;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:900}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#777085;border-top:1px solid #ffffff15}
+.notice{text-align:center;color:#8f849e;font-size:12px;padding:0 15px 35px}
+@media(max-width:600px){header{flex-direction:column;gap:17px}nav{justify-content:center}}
 </style>
 </head>
-
 <body>
 
 <header>
- <a href="index.html" class="logo">✦ crystalGGffa</a>
- <nav>
-  <a href="index.html">START</a>
-  <a href="shop.html">SHOP</a>
-  <a href="#tryby">TRYBY</a>
-  <a href="#serwer">IP SERWERA</a>
-  <a class="nav-discord" href="https://discord.gg/uxdhhRWwb" target="_blank">DISCORD ↗</a>
- </nav>
+<a href="index.html" class="logo">✦ crystalGGffa</a>
+<nav>
+<a href="index.html">START</a>
+<a href="shop.html">SHOP</a>
+<a href="https://discord.gg/uxdhhRWwb" target="_blank">DISCORD ↗</a>
+</nav>
 </header>
 
 <section class="hero">
- <div class="hero-tag">✦ CRYSTALGGFFA NETWORK ✦</div>
- <h1>crystalGGffa</h1>
- <p>
-  Witaj na crystalGGffa! Wskakuj do gry, walcz z innymi,
-  rozwijaj się i zdobywaj nowe osiągnięcia.
-  Czeka na Ciebie wyjątkowa przygoda Minecraft!
- </p>
- <div class="buttons">
-  <a href="#tryby" class="btn btn-main">POZNAJ NASZE TRYBY</a>
-  <a href="https://discord.gg/uxdhhRWwb" target="_blank" class="btn btn-secondary">NASZ DISCORD</a>
- </div>
+<div>✦ CRYSTALGGFFA NETWORK ✦</div>
+<h1>SKLEP</h1>
+<p>Wybierz pakiet, rangę lub klucz i zgarnij dodatkowe nagrody!</p>
 </section>
 
-<section class="section modes" id="tryby">
- <div class="section-label">WYBIERZ SWOJĄ PRZYGODĘ</div>
- <h2>NASZE TRYBY</h2>
- <p class="section-desc">
-  Cztery różne tryby. Wybierz ten, który najbardziej Ci odpowiada!
- </p>
+<div class="tabs">
+<button class="active" onclick="filter('all',this)">WSZYSTKO</button>
+<button onclick="filter('pakiet',this)">PAKIETY</button>
+<button onclick="filter('klucz',this)">KLUCZE</button>
+<button onclick="filter('ranga',this)">RANGI</button>
+</div>
 
- <div class="mode-grid">
+<main class="grid">
 
-  <div class="mode-card">
-   <div class="mode-icon">⚔️</div>
-   <h3>ANARCHIAFFA</h3>
-   <p>Walcz, zdobywaj kille i zostań legendą serwera.</p>
-   <a class="mode-link" href="anarchiaffa.html">OTWÓRZ SKLEP</a>
-  </div>
+<!-- PAKIETY -->
 
-  <div class="mode-card">
-   <div class="mode-icon">🛡️</div>
-   <h3>BOX PVP</h3>
-   <p>Wskocz na arenę, walcz i rozwijaj swój ekwipunek.</p>
-   <a class="mode-link" href="boxpvp.html">OTWÓRZ SKLEP</a>
-  </div>
+<div class="card" data-type="pakiet">
+<span class="tag">ŚWIĄTECZNY</span>
+<div class="art">🎅</div>
+<h2>PAKIET MIKOŁAJ</h2>
+<p class="desc">
+Ranga MIKOŁAJ<br>
+3 × Klucz Rzadki Mikołaja<br>
+2 × Klucz Epicki<br>
+15 000$ na serwerze
+</p>
+<div class="price">19,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
-  <div class="mode-card">
-   <div class="mode-icon">☁️</div>
-   <h3>SKYGEN</h3>
-   <p>Zdobywaj surowce, rozwijaj się i buduj swoją potęgę.</p>
-   <a class="mode-link" href="skygen.html">OTWÓRZ SKLEP</a>
-  </div>
+<div class="card" data-type="pakiet">
+<span class="tag">MEGA PAKIET</span>
+<div class="art">💰</div>
+<h2>PAKIET MILIONER</h2>
+<p class="desc">
+35 × Klucz Epicki<br>
+35 × Klucz Anarchiczny<br>
+8 × Klucz Pety<br>
+35 × Klucz Ely­trowy<br>
+35 × Klucz Rzadki Mikołaja
+</p>
+<div class="price">49,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
-  <div class="mode-card">
-   <div class="mode-icon">🏆</div>
-   <h3>DUELS</h3>
-   <p>Sprawdź swoje umiejętności w pojedynkach z graczami.</p>
-   <a class="mode-link" href="https://discord.gg/uxdhhRWwb" target="_blank">DOŁĄCZ NA DISCORD</a>
-  </div>
+<div class="card" data-type="pakiet">
+<span class="tag">SPECIAL</span>
+<div class="art">🔥</div>
+<h2>PAKIET FLAMEFRAGS</h2>
+<p class="desc">
+Ranga OG na 30 dni<br>
+10 000$ na serwerze<br>
+25 × Klucz Epicki<br>
+25 × Klucz Anarchiczny<br>
+25 × Klucz Pety<br>
+25 × Klucz Ely­trowy<br>
+25 × Klucz Rzadki Mikołaja
+</p>
+<div class="price">39,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
- </div>
-</section>
+<div class="card" data-type="pakiet">
+<div class="art">🧝</div>
+<h2>PAKIET ELF</h2>
+<p class="desc">
+Ranga ELF na 30 dni<br>
+5 × Klucz Epicki<br>
+3 × Klucz Pety<br>
+5 000$ na serwerze<br>
+2 × Klucz Ely­trowy
+</p>
+<div class="price">14,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
-<section class="section">
- <div class="section-label">DLACZEGO MY?</div>
- <h2>POZNAJ crystalGGffa</h2>
- <p class="section-desc">
-  Dołącz do naszej społeczności i sprawdź, co przygotowaliśmy!
- </p>
+<div class="card" data-type="pakiet">
+<span class="tag">POPULARNY</span>
+<div class="art">💎</div>
+<h2>PAKIET BOGACZ</h2>
+<p class="desc">
+Ranga GVIP na 30 dni<br>
+10 × Klucz Epicki<br>
+10 × Klucz Anarchiczny<br>
+5 × Klucz Pety<br>
+10 000$ na serwerze<br>
+5 × Klucz Ely­trowy
+</p>
+<div class="price">29,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
- <div class="features">
-  <div class="feature">
-   <div class="feature-icon">⚡</div>
-   <h3>DYNAMICZNA GRA</h3>
-   <p>Wskakuj do akcji i rywalizuj z innymi graczami.</p>
-  </div>
-  <div class="feature">
-   <div class="feature-icon">💎</div>
-   <h3>ROZWÓJ</h3>
-   <p>Zdobywaj nagrody, ulepszaj się i osiągaj kolejne cele.</p>
-  </div>
-  <div class="feature">
-   <div class="feature-icon">👥</div>
-   <h3>SPOŁECZNOŚĆ</h3>
-   <p>Poznaj innych graczy i graj razem ze znajomymi.</p>
-  </div>
- </div>
-</section>
+<!-- KLUCZE -->
 
-<section class="section server" id="serwer">
- <div class="section-label">DOŁĄCZ DO NAS</div>
- <h2>GOTOWY NA GRĘ?</h2>
- <p class="section-desc">Skopiuj adres serwera i dołącz do crystalGGffa!</p>
+<div class="card" data-type="klucz">
+<div class="art">🔮</div>
+<h2>KLUCZ EPICKI</h2>
+<p class="desc">Klucz do skrzyni epickiej.<br>Otwórz skrzynię i zdobądź nagrody!</p>
+<div class="price">1,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
- <div class="ip-box">
-  <div class="ip-title">ADRES SERWERA MINECRAFT</div>
-  <div class="ip-address" id="serverIP">CrystalGGffa.aternos.me</div>
-  <button class="copy-btn" onclick="copyIP()">SKOPIUJ IP</button>
-  <div class="copy-message" id="copyMessage"></div>
- </div>
-</section>
+<div class="card" data-type="klucz">
+<div class="art">⚔️</div>
+<h2>KLUCZ ANARCHICZNY</h2>
+<p class="desc">Klucz do skrzyni anarchicznej.<br>Sprawdź, co na Ciebie czeka!</p>
+<div class="price">2,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
-<section class="section discord">
- <div class="section-label">BĄDŹ NA BIEŻĄCO</div>
- <h2>NASZ DISCORD</h2>
+<div class="card" data-type="klucz">
+<div class="art">🐾</div>
+<h2>KLUCZ PETY</h2>
+<p class="desc">Klucz do skrzyni z petami.<br>Zdobądź wyjątkowego towarzysza!</p>
+<div class="price">3,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
 
- <div class="discord-box">
-  <h3>✦ crystalGGffa COMMUNITY</h3>
-  <p>
-   Dołącz do naszej społeczności Discord!
-   Znajdziesz tam informacje o serwerze,
-   aktualizacje i innych graczy.
-  </p>
-  <a class="btn btn-main" href="https://discord.gg/uxdhhRWwb" target="_blank">
-   DOŁĄCZ NA DISCORD ↗
-  </a>
- </div>
-</section>
+<div class="card" data-type="klucz">
+<div class="art">🪽</div>
+<h2>KLUCZ ELYTROWY</h2>
+<p class="desc">Klucz do skrzyni elytrowej.<br>Odkryj nagrody związane z lataniem!</p>
+<div class="price">2,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="klucz">
+<div class="art">🎄</div>
+<h2>KLUCZ RZADKI MIKOŁAJA</h2>
+<p class="desc">Świąteczny klucz do rzadkiej skrzyni.<br>Zdobądź specjalne nagrody!</p>
+<div class="price">4,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<!-- RANGI -->
+
+<div class="card" data-type="ranga">
+<div class="art">⭐</div>
+<h2>RANGA VIP</h2>
+<p class="desc">Ranga VIP na serwerze.</p>
+<div class="price">5,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="ranga">
+<div class="art">💜</div>
+<h2>RANGA GVIP</h2>
+<p class="desc">Ranga GVIP na serwerze.</p>
+<div class="price">9,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="ranga">
+<div class="art">💎</div>
+<h2>RANGA SVIP</h2>
+<p class="desc">Ranga SVIP na serwerze.</p>
+<div class="price">14,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="ranga">
+<div class="art">🎅</div>
+<h2>RANGA MIKOŁAJ</h2>
+<p class="desc">Świąteczna ranga MIKOŁAJ.</p>
+<div class="price">9,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="ranga">
+<div class="art">🧝</div>
+<h2>RANGA ELF</h2>
+<p class="desc">Wyjątkowa ranga ELF.</p>
+<div class="price">7,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+<div class="card" data-type="ranga">
+<div class="art">🔥</div>
+<h2>RANGA OG</h2>
+<p class="desc">Specjalna ranga OG.</p>
+<div class="price">19,99 zł</div>
+<a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP NA DISCORDZIE</a>
+</div>
+
+</main>
+
+<div class="notice">
+Ceny i dostępność produktów wymagają potwierdzenia przez administrację.
+Zakup i dostarczenie nagród ustalane są na Discordzie.
+</div>
 
 <footer>
- © 2026 <span>crystalGGffa</span> | Minecraft Network
+© 2026 crystalGGffa | Oficjalny sklep serwera
 </footer>
 
 <script>
-function copyIP(){
- const ip = "CrystalGGffa.aternos.me";
- const message = document.getElementById("copyMessage");
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(ip).then(()=>{
-   message.textContent = "✓ IP skopiowane!";
-  }).catch(()=>{
-   message.textContent = "IP serwera: " + ip;
-  });
- }else{
-  const area = document.createElement("textarea");
-  area.value = ip;
-  document.body.appendChild(area);
-  area.select();
-  try{
-   document.execCommand("copy");
-   message.textContent = "✓ IP skopiowane!";
-  }catch(e){
-   message.textContent = "IP serwera: " + ip;
-  }
-  area.remove();
- }
+function filter(type,button){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.card').forEach(card=>{
+  card.classList.toggle('hidden',type!=='all'&&card.dataset.type!==type);
+ });
 }
 </script>
-
 </body>
 </html>
