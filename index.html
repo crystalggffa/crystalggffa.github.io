@@ -4,117 +4,293 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090817">
-<title>crystalGGffa | Minecraft</title>
+<meta name="theme-color" content="#080610">
+<title>crystalGGffa | Oficjalna strona</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;800&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --light: #d8b4fe;
+    --bg: #080610;
+    --panel: #151020;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #090817;
+    background: var(--bg);
     color: white;
-    min-height: 100vh;
+    font-family: Inter, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 20%, #7e22ce25, transparent 40%),
+        radial-gradient(circle at 10% 80%, #9333ea18, transparent 30%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 header {
-    padding: 25px;
-    text-align: center;
-    border-bottom: 1px solid #30245c;
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 1px solid #ffffff12;
+    background: #080610dc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
 }
 
 .logo {
-    font-size: 38px;
+    font-family: Orbitron;
+    font-size: 23px;
     font-weight: 900;
-    color: #a78bfa;
-    text-shadow: 0 0 25px #8b5cf6;
+    color: var(--light);
+    text-shadow: 0 0 20px var(--purple);
 }
 
 nav {
-    margin-top: 15px;
+    display: flex;
+    gap: 30px;
 }
 
 nav a {
-    color: white;
+    color: #aaa3ba;
     text-decoration: none;
-    margin: 0 12px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
 }
 
 .hero {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 110px 20px 80px;
+    padding: 80px 20px;
+    position: relative;
 }
 
-.hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: #a78bfa;
-}
-
-.hero p {
-    color: #b8b4ce;
-    font-size: 18px;
+.tag {
+    border: 1px solid #a855f755;
+    background: #a855f71a;
+    color: var(--light);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
     margin-bottom: 30px;
 }
 
-.button {
-    display: inline-block;
-    background: #8b5cf6;
-    color: white;
-    padding: 15px 28px;
-    border-radius: 12px;
+.hero h1 {
+    font-family: Orbitron;
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    text-shadow: 0 0 40px #9333ea75;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: #a8a0b7;
+    font-size: 17px;
+    margin: 25px 0 35px;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 16px 27px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
     text-decoration: none;
-    font-weight: bold;
-    margin: 7px;
-    border: none;
+    transition: .25s;
     cursor: pointer;
+    border: 1px solid #a855f7;
 }
 
-.button:hover {
-    background: #7040d8;
+.primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 0 25px #9333ea55;
 }
 
-section {
-    padding: 45px 20px;
+.secondary {
+    background: #ffffff08;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #9333ea88;
+}
+
+.section {
+    padding: 90px 8%;
     text-align: center;
 }
 
-h2 {
-    font-size: 32px;
-    margin-bottom: 25px;
-    color: #c4b5fd;
+.subtitle {
+    color: var(--purple);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    margin-bottom: 15px;
 }
 
-.card {
-    max-width: 550px;
-    margin: 15px auto;
-    padding: 30px;
-    background: #151329;
-    border: 1px solid #49377b;
+.section h2 {
+    font-family: Orbitron;
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #91899f;
+    margin-bottom: 40px;
+}
+
+.server-card {
+    max-width: 600px;
+    margin: auto;
+    background: linear-gradient(145deg, #1c142b, #100c19);
+    border: 1px solid #a855f744;
     border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 50px #00000055;
+}
+
+.server-card h3 {
+    font-family: Orbitron;
+    margin-bottom: 20px;
+    color: var(--light);
 }
 
 .ip {
-    color: #a78bfa;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 15px;
+    font-size: clamp(17px, 4vw, 24px);
+    font-weight: 800;
+    color: white;
+    margin: 20px 0;
     overflow-wrap: anywhere;
 }
 
+.status {
+    color: #a3e635;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.game-card {
+    background: var(--panel);
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    padding: 35px 20px;
+    transition: .25s;
+}
+
+.game-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-6px);
+}
+
+.game-card .emoji {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.game-card h3 {
+    font-family: Orbitron;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.game-card p {
+    color: #958ca5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.discord-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 50px 25px;
+    background: linear-gradient(135deg, #211438, #120d20);
+    border: 1px solid #a855f744;
+    border-radius: 20px;
+}
+
+.discord-card p {
+    color: #aaa1ba;
+    margin: 20px 0 30px;
+}
+
 footer {
+    padding: 35px 15px;
+    border-top: 1px solid #ffffff12;
     text-align: center;
-    padding: 30px;
-    color: #88839e;
-    border-top: 1px solid #30245c;
-    margin-top: 40px;
+    color: #756d82;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 0 5%;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
 }
 </style>
 </head>
@@ -124,48 +300,97 @@ footer {
 <header>
     <div class="logo">✦ crystalGGffa</div>
     <nav>
-        <a href="#start">Start</a>
-        <a href="#serwer">Serwer</a>
-        <a href="#discord">Discord</a>
+        <a href="#start">START</a>
+        <a href="#serwer">SERWER</a>
+        <a href="#tryby">TRYBY</a>
+        <a href="#discord">DISCORD</a>
     </nav>
 </header>
 
-<div class="hero" id="start">
-    <h1>Witaj na <span>crystalGGffa</span></h1>
-    <p>Dołącz do naszej społeczności Minecraft!</p>
-    <a class="button" href="#serwer">Zagraj teraz</a>
-    <a class="button" href="https://discord.gg/uxdhhRWwb">Discord</a>
-</div>
+<main>
+<section class="hero" id="start">
+    <div class="tag">✦ OFICJALNY SERWER MINECRAFT</div>
 
-<section id="serwer">
-    <h2>Dołącz do serwera</h2>
-    <div class="card">
-        <p>Adres naszego serwera Minecraft:</p>
-        <div class="ip" id="serverIP">CrystalGGffa.aternos.me</div>
-        <button class="button" onclick="copyIP()">Kopiuj IP</button>
+    <h1>crystal<span>GGffa</span></h1>
+
+    <p>
+        Wejdź do świata rywalizacji, poznaj nowych graczy
+        i pokaż wszystkim, na co Cię stać!
+    </p>
+
+    <div class="buttons">
+        <a href="#serwer" class="btn primary">ZAGRAJ TERAZ</a>
+        <a href="https://discord.gg/uxdhhRWwb"
+           target="_blank" class="btn secondary">NASZ DISCORD</a>
     </div>
 </section>
 
-<section id="discord">
-    <h2>Nasza społeczność</h2>
-    <div class="card">
-        <p>Dołącz na naszego Discorda i poznaj innych graczy!</p>
-        <a class="button" href="https://discord.gg/uxdhhRWwb" target="_blank">
-            DOŁĄCZ NA DISCORD
-        </a>
+<section class="section" id="serwer">
+    <div class="subtitle">DOŁĄCZ DO NAS</div>
+    <h2>GOTOWY NA GRĘ?</h2>
+    <p class="description">Skopiuj adres i dołącz do crystalGGffa.</p>
+
+    <div class="server-card">
+        <h3>✦ ADRES SERWERA</h3>
+        <div class="ip" id="ip">CrystalGGffa.aternos.me</div>
+        <div class="status">● Adres serwera Minecraft</div>
+        <button class="btn primary" onclick="copyIP()">KOPIUJ IP</button>
     </div>
 </section>
+
+<section class="section" id="tryby">
+    <div class="subtitle">POZNAJ NAS</div>
+    <h2>NASZE TRYBY</h2>
+    <p class="description">Wybierz swój sposób na zwycięstwo.</p>
+
+    <div class="grid">
+        <div class="game-card">
+            <div class="emoji">⚔️</div>
+            <h3>PVP</h3>
+            <p>Sprawdź swoje umiejętności w walce z innymi graczami.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">💎</div>
+            <h3>CRYSTAL</h3>
+            <p>Rywalizuj i rozwijaj swoje umiejętności.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🏆</div>
+            <h3>EVENTY</h3>
+            <p>Bierz udział w wydarzeniach i walcz o zwycięstwo.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="discord">
+    <div class="subtitle">NASZA SPOŁECZNOŚĆ</div>
+    <div class="discord-card">
+        <h2>DOŁĄCZ NA DISCORDA</h2>
+        <p>Rozmawiaj z graczami, poznawaj aktualności i bądź na bieżąco!</p>
+        <a class="btn primary"
+           href="https://discord.gg/uxdhhRWwb"
+           target="_blank">DOŁĄCZ NA DISCORD</a>
+    </div>
+</section>
+</main>
 
 <footer>
-    © 2026 crystalGGffa | Minecraft Community
+    © 2026 crystalGGffa. Wszystkie prawa zastrzeżone.
 </footer>
 
 <script>
 function copyIP() {
     const ip = "CrystalGGffa.aternos.me";
-    navigator.clipboard.writeText(ip)
-        .then(() => alert("Skopiowano IP serwera!"))
-        .catch(() => alert("IP serwera: " + ip));
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip)
+            .then(() => alert("IP skopiowane!"))
+            .catch(() => alert("Adres serwera: " + ip));
+    } else {
+        alert("Adres serwera: " + ip);
+    }
 }
 </script>
 
