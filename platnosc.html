@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Płatność | crystalGGffa</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080711;color:white;font-family:Montserrat,sans-serif}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302044}
+.logo{font-family:Orbitron;color:#bd65ff;font-size:23px;font-weight:900}
+a{color:#c987ff;text-decoration:none}
+main{max-width:950px;margin:55px auto;padding:20px}
+h1{text-align:center;font-family:Orbitron;color:#c77aff}
+.subtitle{text-align:center;color:#aaa;margin-bottom:35px}
+.panel{background:#12101d;border:1px solid #493064;border-radius:17px;padding:27px;margin-bottom:20px;box-shadow:0 0 25px #8c35ff12}
+h2{font-family:Orbitron;font-size:17px;color:#d39aff}
+label{display:block;margin:17px 0 8px;color:#ccc}
+input{width:100%;padding:15px;border-radius:9px;border:1px solid #55406c;background:#090812;color:white;font-size:16px;outline:none}
+input:focus{border-color:#c06aff}
+.product{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #30253d}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;color:#d59aff;margin-top:20px}
+button{width:100%;padding:17px;border:0;border-radius:10px;background:linear-gradient(90deg,#7928d7,#bd55ff);color:white;font-weight:900;font-size:16px;cursor:pointer;margin-top:20px}
+button:hover{filter:brightness(1.15)}
+.notice{color:#ffcf77;font-size:13px;line-height:1.7}
+#result{display:none;margin-top:20px;padding:18px;border:1px solid #9a55d4;border-radius:10px;background:#21132e}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">crystalGGffa</div>
+<a href="shop.html">← POWRÓT DO SKLEPU</a>
+</header>
+
+<main>
+<h1>FINALIZACJA ZAMÓWIENIA</h1>
+<p class="subtitle">Dokończ swoje zamówienie na crystalGGffa</p>
+
+<section class="panel">
+<h2>01 / TWOJE ZAMÓWIENIE</h2>
+<div class="product"><span id="product">Produkt testowy</span><strong id="price">0,00 zł</strong></div>
+<div class="total"><span>DO ZAPŁATY</span><span id="total">0,00 zł</span></div>
+</section>
+
+<section class="panel">
+<h2>02 / DANE GRACZA</h2>
+<label for="nick">Nick Minecraft</label>
+<input id="nick" maxlength="16" placeholder="Wpisz swój nick Minecraft">
+<p class="notice">Sprawdź nick przed złożeniem zamówienia.</p>
+<button onclick="order()">ZŁÓŻ ZAMÓWIENIE TESTOWE</button>
+<div id="result"></div>
+</section>
+
+<section class="panel">
+<h2>03 / INFORMACJE O PŁATNOŚCI</h2>
+<p class="notice">To jest wersja demonstracyjna. Nie pobieramy pieniędzy, nie przyjmujemy danych kart ani kodów BLIK. Zamówienie testowe nie nadaje rang ani kluczy na serwerze.</p>
+</section>
+</main>
+
+<footer>© 2026 crystalGGffa | Sklep Minecraft</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const product = params.get("produkt") || "Produkt testowy";
+const rawPrice = Number(params.get("cena"));
+const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+
+document.getElementById("product").textContent = product;
+document.getElementById("price").textContent = price.toFixed(2).replace(".",",")+" zł";
+document.getElementById("total").textContent = price.toFixed(2).replace(".",",")+" zł";
+
+function order(){
+ const nick=document.getElementById("nick").value.trim();
+ const result=document.getElementById("result");
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){
+  alert("Wpisz poprawny nick Minecraft (3–16 znaków).");
+  return;
+ }
+ result.style.display="block";
+ result.innerHTML="";
+ const title=document.createElement("strong");
+ title.textContent="ZAMÓWIENIE TESTOWE UTWORZONE!";
+ const line=document.createElement("p");
+ line.textContent="Nick: "+nick;
+ const item=document.createElement("p");
+ item.textContent="Produkt: "+product;
+ const amount=document.createElement("p");
+ amount.textContent="Cena testowa: "+price.toFixed(2).replace(".",",")+" zł";
+ const info=document.createElement("p");
+ info.textContent="To tylko demonstracja. Nie dokonano płatności.";
+ result.append(title,line,item,amount,info);
+}
+</script>
+</body>
+</html>
