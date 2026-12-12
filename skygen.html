@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYGEN | crystalGGffa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:white;font-family:Inter,Arial}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#100b1b;border-bottom:1px solid #ffffff20}
+.logo{font:900 20px Orbitron;color:#65dfff}
+a{color:white;text-decoration:none}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a:hover{color:#65dfff}
+.hero{text-align:center;padding:80px 15px 55px;background:radial-gradient(ellipse at center,#00bfff35,transparent 65%)}
+h1{font:900 clamp(38px,7vw,72px) Orbitron;color:#65dfff;text-shadow:0 0 30px #00bfff}
+.hero p{color:#b9aecb}
+.tabs{text-align:center;margin:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.tabs button{background:#1b1229;color:white;border:1px solid #65dfff66;padding:13px 22px;border-radius:9px;cursor:pointer;font-weight:bold}
+.tabs button.active,.tabs button:hover{background:#087eae}
+.grid{padding:25px 7% 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:linear-gradient(145deg,#102b3b,#100b19);border:1px solid #ffffff20;border-radius:18px;padding:25px;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#65dfff;box-shadow:0 15px 40px #00bfff30}
+.image{height:115px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle,#00bfff35,transparent 70%)}
+h2{font:700 17px Orbitron;color:#a8eaff}
+.desc{color:#aaa0ba;min-height:75px;line-height:1.8;font-size:13px}
+.price{font-weight:900;color:#65dfff;font-size:19px;margin:17px}
+.buy{display:inline-block;background:linear-gradient(110deg,#087eae,#36cfff);padding:13px 20px;border-radius:9px;font-weight:800;color:#06121b}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#777085}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ crystalGGffa</div>
+<nav>
+<a href="index.html">START</a>
+<a href="shop.html">WSZYSTKIE TRYBY</a>
+<a href="https://discord.gg/uxdhhRWwb" target="_blank">DISCORD ↗</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>☁️ TRYB NUMER 3</div>
+<h1>SKYGEN</h1>
+<p>Rozwijaj swoją wyspę, zdobywaj surowce i zostań najbogatszym graczem!</p>
+</section>
+
+<div class="tabs">
+<button class="active" onclick="filter('all',this)">WSZYSTKO</button>
+<button onclick="filter('pakiet',this)">PAKIETY</button>
+<button onclick="filter('ranga',this)">RANGI</button>
+<button onclick="filter('klucz',this)">KLUCZE</button>
+</div>
+
+<main class="grid">
+<div class="card" data-type="pakiet"><div class="image">🌱</div><h2>PAKIET STARTER</h2><p class="desc">Ranga VIP na 30 dni<br>5 × Klucz SkyGen<br>5 000$</p><div class="price">9,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">🌤️</div><h2>PAKIET PRO</h2><p class="desc">Ranga GVIP na 30 dni<br>10 × Klucz SkyGen<br>15 000$</p><div class="price">19,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">🌌</div><h2>PAKIET SKY KING</h2><p class="desc">Ranga SVIP na 30 dni<br>25 × Klucz SkyGen<br>30 000$</p><div class="price">34,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="ranga"><div class="image">⭐</div><h2>VIP</h2><p class="desc">Ranga VIP SkyGen</p><div class="price">5,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="ranga"><div class="image">💎</div><h2>GVIP</h2><p class="desc">Ranga GVIP SkyGen</p><div class="price">9,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="ranga"><div class="image">👑</div><h2>SVIP</h2><p class="desc">Ranga SVIP SkyGen</p><div class="price">14,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="klucz"><div class="image">🔑</div><h2>KLUCZ SKYGEN</h2><p class="desc">Klucz do skrzyni SkyGen.</p><div class="price">1,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+
+<div class="card" data-type="klucz"><div class="image">✨</div><h2>KLUCZ EPICKI</h2><p class="desc">Klucz do skrzyni z epickimi nagrodami.</p><div class="price">3,99 zł</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ O ZAKUP</a></div>
+</main>
+
+<footer>© 2026 crystalGGffa | SKYGEN</footer>
+<script>
+function filter(type,button){
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',type!=='all'&&card.dataset.type!==type);
+});
+}
+</script>
+</body>
+</html>
