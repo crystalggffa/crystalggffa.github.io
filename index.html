@@ -3,396 +3,270 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080610">
-<title>crystalGGffa | Oficjalna strona</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crystalGGffa | SHOP</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;800&display=swap');
-
-:root {
-    --purple: #a855f7;
-    --light: #d8b4fe;
-    --bg: #080610;
-    --panel: #151020;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg);
-    color: white;
-    font-family: Inter, Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(circle at 50% 20%, #7e22ce25, transparent 40%),
-        radial-gradient(circle at 10% 80%, #9333ea18, transparent 30%);
-    pointer-events: none;
-    z-index: -1;
-}
-
-header {
-    height: 85px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 8%;
-    border-bottom: 1px solid #ffffff12;
-    background: #080610dc;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(15px);
-}
-
-.logo {
-    font-family: Orbitron;
-    font-size: 23px;
-    font-weight: 900;
-    color: var(--light);
-    text-shadow: 0 0 20px var(--purple);
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: #aaa3ba;
-    text-decoration: none;
-    font-size: 14px;
-    transition: .2s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.hero {
-    min-height: 650px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 20px;
-    position: relative;
-}
-
-.tag {
-    border: 1px solid #a855f755;
-    background: #a855f71a;
-    color: var(--light);
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-family: Orbitron;
-    font-size: clamp(40px, 8vw, 85px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    text-shadow: 0 0 40px #9333ea75;
-}
-
-.hero h1 span {
-    color: var(--purple);
-}
-
-.hero p {
-    color: #a8a0b7;
-    font-size: 17px;
-    margin: 25px 0 35px;
-    max-width: 550px;
-    line-height: 1.7;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.btn {
-    padding: 16px 27px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 13px;
-    text-decoration: none;
-    transition: .25s;
-    cursor: pointer;
-    border: 1px solid #a855f7;
-}
-
-.primary {
-    background: var(--purple);
-    color: white;
-    box-shadow: 0 0 25px #9333ea55;
-}
-
-.secondary {
-    background: #ffffff08;
-    color: white;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 30px #9333ea88;
-}
-
-.section {
-    padding: 90px 8%;
-    text-align: center;
-}
-
-.subtitle {
-    color: var(--purple);
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: 800;
-    margin-bottom: 15px;
-}
-
-.section h2 {
-    font-family: Orbitron;
-    font-size: clamp(25px, 4vw, 38px);
-    margin-bottom: 15px;
-}
-
-.description {
-    color: #91899f;
-    margin-bottom: 40px;
-}
-
-.server-card {
-    max-width: 600px;
-    margin: auto;
-    background: linear-gradient(145deg, #1c142b, #100c19);
-    border: 1px solid #a855f744;
-    border-radius: 18px;
-    padding: 35px;
-    box-shadow: 0 15px 50px #00000055;
-}
-
-.server-card h3 {
-    font-family: Orbitron;
-    margin-bottom: 20px;
-    color: var(--light);
-}
-
-.ip {
-    font-size: clamp(17px, 4vw, 24px);
-    font-weight: 800;
-    color: white;
-    margin: 20px 0;
-    overflow-wrap: anywhere;
-}
-
-.status {
-    color: #a3e635;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    max-width: 1000px;
-    margin: 40px auto 0;
-}
-
-.game-card {
-    background: var(--panel);
-    border: 1px solid #ffffff12;
-    border-radius: 15px;
-    padding: 35px 20px;
-    transition: .25s;
-}
-
-.game-card:hover {
-    border-color: var(--purple);
-    transform: translateY(-6px);
-}
-
-.game-card .emoji {
-    font-size: 38px;
-    margin-bottom: 20px;
-}
-
-.game-card h3 {
-    font-family: Orbitron;
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-.game-card p {
-    color: #958ca5;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.discord-card {
-    max-width: 700px;
-    margin: auto;
-    padding: 50px 25px;
-    background: linear-gradient(135deg, #211438, #120d20);
-    border: 1px solid #a855f744;
-    border-radius: 20px;
-}
-
-.discord-card p {
-    color: #aaa1ba;
-    margin: 20px 0 30px;
-}
-
-footer {
-    padding: 35px 15px;
-    border-top: 1px solid #ffffff12;
-    text-align: center;
-    color: #756d82;
-    font-size: 12px;
-}
-
-@media(max-width: 650px) {
-    header {
-        padding: 0 5%;
-        height: auto;
-        min-height: 75px;
-        flex-wrap: wrap;
-        gap: 12px;
-        justify-content: center;
-        padding-top: 15px;
-        padding-bottom: 15px;
-    }
-
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero {
-        min-height: 550px;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090711;color:white;font-family:Arial,sans-serif}
+header{padding:25px 8%;background:#100c1c;border-bottom:1px solid #392052;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900;color:#c084fc}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none}
+.hero{text-align:center;padding:65px 15px 35px;background:radial-gradient(ellipse,#51208055,transparent 70%)}
+.hero h1{font-size:48px;color:#d8b4fe}
+.hero p{color:#aaa;margin-top:12px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 10px}
+.tabs button,.buy{border:0;border-radius:9px;padding:12px 20px;background:#8b42d6;color:white;font-weight:bold;cursor:pointer}
+.tabs button:hover,.buy:hover{background:#a855f7}
+.grid{max-width:1150px;margin:0 auto 70px;padding:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#1d1530,#100d19);border:1px solid #493064;border-radius:16px;overflow:hidden;text-align:center;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#b56aff}
+.art{height:150px;display:flex;align-items:center;justify-content:center;font-size:75px;background:radial-gradient(circle,#7135a955,#20102f 70%);border-bottom:1px solid #493064}
+.content{padding:22px}
+.content h2{font-size:19px;color:#e3c4ff;margin-bottom:12px}
+.content p{color:#bbb;font-size:14px;line-height:1.8;min-height:75px}
+.price{font-size:18px;color:#c084fc;font-weight:bold;margin:15px}
+.buy{width:100%}
+.tag{display:inline-block;background:#6732a0;padding:5px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #302044}
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">✦ crystalGGffa</div>
-    <nav>
-        <a href="#start">START</a>
-        <a href="#serwer">SERWER</a>
-        <a href="#tryby">TRYBY</a>
-        <a href="#discord">DISCORD</a>
-    </nav>
+ <div class="logo">✦ crystalGGffa</div>
+ <nav>
+  <a href="index.html">STRONA GŁÓWNA</a>
+  <a href="#shop">SHOP</a>
+  <a href="https://discord.gg/uxdhhRWwb" target="_blank">DISCORD</a>
+ </nav>
 </header>
 
-<main>
-<section class="hero" id="start">
-    <div class="tag">✦ OFICJALNY SERWER MINECRAFT</div>
+<div class="hero">
+ <h1>CRYSTAL SHOP</h1>
+ <p>Wybierz swój pakiet, rangę lub klucze!</p>
+</div>
 
-    <h1>crystal<span>GGffa</span></h1>
+<div class="tabs" id="shop">
+ <button onclick="show('all')">WSZYSTKO</button>
+ <button onclick="show('pakiety')">PAKIETY</button>
+ <button onclick="show('klucze')">KLUCZE</button>
+ <button onclick="show('rangi')">RANGI</button>
+</div>
 
-    <p>
-        Wejdź do świata rywalizacji, poznaj nowych graczy
-        i pokaż wszystkim, na co Cię stać!
-    </p>
+<div class="grid">
 
-    <div class="buttons">
-        <a href="#serwer" class="btn primary">ZAGRAJ TERAZ</a>
-        <a href="https://discord.gg/uxdhhRWwb"
-           target="_blank" class="btn secondary">NASZ DISCORD</a>
-    </div>
-</section>
+<!-- PAKIETY -->
 
-<section class="section" id="serwer">
-    <div class="subtitle">DOŁĄCZ DO NAS</div>
-    <h2>GOTOWY NA GRĘ?</h2>
-    <p class="description">Skopiuj adres i dołącz do crystalGGffa.</p>
+<div class="card" data-type="pakiety">
+ <div class="art">🎅</div>
+ <div class="content">
+  <span class="tag">PAKIET</span>
+  <h2>PAKIET MIKOŁAJ</h2>
+  <p>🎅 Ranga MIKOŁAJ<br>
+  🔑 3 × Klucz Mikołaja<br>
+  🔑 2 × Klucz Epicki<br>
+  💰 15 000$ na serwerze</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Pakiet Mikołaj')">KUP TERAZ</button>
+ </div>
+</div>
 
-    <div class="server-card">
-        <h3>✦ ADRES SERWERA</h3>
-        <div class="ip" id="ip">CrystalGGffa.aternos.me</div>
-        <div class="status">● Adres serwera Minecraft</div>
-        <button class="btn primary" onclick="copyIP()">KOPIUJ IP</button>
-    </div>
-</section>
+<div class="card" data-type="pakiety">
+ <div class="art">💎</div>
+ <div class="content">
+  <span class="tag">DUŻY PAKIET</span>
+  <h2>PAKIET MILIONER</h2>
+  <p>🔑 35 × Klucz Epicki<br>
+  🔑 35 × Klucz Anarchiczny<br>
+  🐾 8 × Klucz Pety<br>
+  🪽 35 × Klucz Ely­trowy<br>
+  🎅 35 × Klucz Rzadki Mikołaja</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Pakiet Milioner')">KUP TERAZ</button>
+ </div>
+</div>
 
-<section class="section" id="tryby">
-    <div class="subtitle">POZNAJ NAS</div>
-    <h2>NASZE TRYBY</h2>
-    <p class="description">Wybierz swój sposób na zwycięstwo.</p>
+<div class="card" data-type="pakiety">
+ <div class="art">🔥</div>
+ <div class="content">
+  <span class="tag">TOP PAKIET</span>
+  <h2>PAKIET FLAMEFRAGS</h2>
+  <p>👑 Ranga OG na 30 dni<br>
+  💰 10 000$ na serwerze<br>
+  🔑 25 × Klucz Epicki<br>
+  🔑 25 × Klucz Anarchiczny<br>
+  🐾 25 × Klucz Pety<br>
+  🪽 25 × Klucz Ely­trowy<br>
+  🎅 25 × Klucz Rzadki Mikołaja</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Pakiet FlameFrags')">KUP TERAZ</button>
+ </div>
+</div>
 
-    <div class="grid">
-        <div class="game-card">
-            <div class="emoji">⚔️</div>
-            <h3>PVP</h3>
-            <p>Sprawdź swoje umiejętności w walce z innymi graczami.</p>
-        </div>
+<div class="card" data-type="pakiety">
+ <div class="art">🧝</div>
+ <div class="content">
+  <span class="tag">PAKIET</span>
+  <h2>PAKIET ELF</h2>
+  <p>Świąteczny pakiet z rangą ELF. Zawartość do ustalenia.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Pakiet Elf')">KUP TERAZ</button>
+ </div>
+</div>
 
-        <div class="game-card">
-            <div class="emoji">💎</div>
-            <h3>CRYSTAL</h3>
-            <p>Rywalizuj i rozwijaj swoje umiejętności.</p>
-        </div>
+<div class="card" data-type="pakiety">
+ <div class="art">💰</div>
+ <div class="content">
+  <span class="tag">PAKIET</span>
+  <h2>PAKIET BOGACZ</h2>
+  <p>Pakiet dla graczy, którzy chcą się wzbogacić. Zawartość do ustalenia.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Pakiet Bogacz')">KUP TERAZ</button>
+ </div>
+</div>
 
-        <div class="game-card">
-            <div class="emoji">🏆</div>
-            <h3>EVENTY</h3>
-            <p>Bierz udział w wydarzeniach i walcz o zwycięstwo.</p>
-        </div>
-    </div>
-</section>
+<!-- KLUCZE -->
 
-<section class="section" id="discord">
-    <div class="subtitle">NASZA SPOŁECZNOŚĆ</div>
-    <div class="discord-card">
-        <h2>DOŁĄCZ NA DISCORDA</h2>
-        <p>Rozmawiaj z graczami, poznawaj aktualności i bądź na bieżąco!</p>
-        <a class="btn primary"
-           href="https://discord.gg/uxdhhRWwb"
-           target="_blank">DOŁĄCZ NA DISCORD</a>
-    </div>
-</section>
-</main>
+<div class="card" data-type="klucze">
+ <div class="art">💜</div>
+ <div class="content">
+  <span class="tag">KLUCZ</span>
+  <h2>KLUCZ EPICKI</h2>
+  <p>Klucz do epickiej skrzynki.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Klucz Epicki')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="klucze">
+ <div class="art">⚔️</div>
+ <div class="content">
+  <span class="tag">KLUCZ</span>
+  <h2>KLUCZ ANARCHICZNY</h2>
+  <p>Klucz do anarchicznej skrzynki.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Klucz Anarchiczny')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="klucze">
+ <div class="art">🐾</div>
+ <div class="content">
+  <span class="tag">KLUCZ</span>
+  <h2>KLUCZ PETY</h2>
+  <p>Klucz do skrzynki z petami.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Klucz Pety')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="klucze">
+ <div class="art">🪽</div>
+ <div class="content">
+  <span class="tag">KLUCZ</span>
+  <h2>KLUCZ ELYTROWY</h2>
+  <p>Klucz do elytrowej skrzynki.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Klucz Ely­trowy')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="klucze">
+ <div class="art">🎄</div>
+ <div class="content">
+  <span class="tag">KLUCZ</span>
+  <h2>KLUCZ RZADKI MIKOŁAJA</h2>
+  <p>Klucz do rzadkiej świątecznej skrzynki.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Klucz Rzadki Mikołaja')">KUP TERAZ</button>
+ </div>
+</div>
+
+<!-- RANGI -->
+
+<div class="card" data-type="rangi">
+ <div class="art">⭐</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>VIP</h2>
+  <p>Ranga VIP na serwerze.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('VIP')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="rangi">
+ <div class="art">💎</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>GVIP</h2>
+  <p>Ranga GVIP na serwerze.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('GVIP')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="rangi">
+ <div class="art">👑</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>SVIP</h2>
+  <p>Ranga SVIP na serwerze.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('SVIP')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="rangi">
+ <div class="art">🎅</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>MIKOŁAJ</h2>
+  <p>Świąteczna ranga Mikołaj.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Mikołaj')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="rangi">
+ <div class="art">🧝</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>ELF</h2>
+  <p>Świąteczna ranga Elf.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('Elf')">KUP TERAZ</button>
+ </div>
+</div>
+
+<div class="card" data-type="rangi">
+ <div class="art">🔥</div>
+ <div class="content">
+  <span class="tag">RANGA</span>
+  <h2>OG</h2>
+  <p>Ranga OG na serwerze.</p>
+  <div class="price">Cena: do ustalenia</div>
+  <button class="buy" onclick="buy('OG')">KUP TERAZ</button>
+ </div>
+</div>
+
+</div>
 
 <footer>
-    © 2026 crystalGGffa. Wszystkie prawa zastrzeżone.
+ © 2026 crystalGGffa | Oficjalny sklep serwera
 </footer>
 
 <script>
-function copyIP() {
-    const ip = "CrystalGGffa.aternos.me";
-
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(ip)
-            .then(() => alert("IP skopiowane!"))
-            .catch(() => alert("Adres serwera: " + ip));
-    } else {
-        alert("Adres serwera: " + ip);
-    }
+function show(type){
+ document.querySelectorAll('.card').forEach(card=>{
+  card.classList.toggle('hidden',type!=='all' && card.dataset.type!==type);
+ });
+}
+function buy(product){
+ alert('Wybrano: '+product+'. Zakupy nie są jeszcze aktywne. Skontaktuj się z administracją na Discordzie: https://discord.gg/uxdhhRWwb');
 }
 </script>
-
 </body>
 </html>
