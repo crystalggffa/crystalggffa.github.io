@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYSTAL SHOP | crystalGGffa</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:white;font-family:Inter,Arial}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#7626c933,transparent 55%),radial-gradient(ellipse at 90% 80%,#a020ff20,transparent 50%)}
+header{height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#0d0918ee;border-bottom:1px solid #ffffff15;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+.logo{font:900 22px Orbitron;color:#c68aff;text-shadow:0 0 20px #a34aff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:800;font-size:12px}
+nav a:hover{color:#c68aff}
+.hero{text-align:center;padding:85px 15px 50px}
+.tag{color:#d9b4ff;border:1px solid #a34aff77;border-radius:30px;padding:10px 18px;font-size:11px;letter-spacing:3px}
+h1{font:900 clamp(40px,7vw,75px) Orbitron;background:linear-gradient(90deg,#fff,#c18aff,#7b35ff);color:transparent;background-clip:text;margin:30px 0 15px}
+.hero p{color:#aaa0ba}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.filters button{background:#1b1229;color:white;border:1px solid #a34aff66;padding:13px 20px;border-radius:9px;cursor:pointer;font-weight:bold}
+.filters button:hover,.filters button.active{background:#8c39e8;box-shadow:0 0 20px #8c39e866}
+.grid{padding:25px 7% 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(145deg,#211333,#100b19);border:1px solid #ffffff19;border-radius:18px;padding:25px;text-align:center;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:#b35aff;box-shadow:0 15px 40px #9b42ff30}
+.image{height:140px;display:grid;place-items:center;font-size:75px;background:radial-gradient(circle,#9c4dff35,transparent 70%)}
+h2{font:700 17px Orbitron;color:#dfc4ff}
+.desc{color:#aaa0ba;min-height:75px;line-height:1.8;font-size:13px}
+.price{font-weight:900;color:#c68aff;font-size:18px;margin:17px}
+.buy{display:inline-block;background:linear-gradient(110deg,#7731d5,#b45aff);padding:13px 20px;border-radius:9px;font-weight:800;color:white;text-decoration:none;border:0;cursor:pointer}
+.buy:hover{filter:brightness(1.2)}
+.hidden{display:none}
+footer{text-align:center;padding:35px;color:#777085;border-top:1px solid #ffffff15}
+@media(max-width:650px){header{height:auto;padding:20px;flex-direction:column;gap:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ crystalGGffa</div>
+<nav>
+<a href="index.html">START</a>
+<a href="shop.html">SHOP</a>
+<a href="https://discord.gg/uxdhhRWwb" target="_blank">DISCORD ↗</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">✦ OFICJALNY SKLEP SERWERA ✦</div>
+<h1>CRYSTAL SHOP</h1>
+<p>Wybierz swój pakiet, rangę lub klucz i odkryj nowe możliwości!</p>
+</section>
+
+<div class="filters">
+<button class="active" onclick="filter('all',this)">WSZYSTKO</button>
+<button onclick="filter('pakiet',this)">PAKIETY</button>
+<button onclick="filter('klucz',this)">KLUCZE</button>
+<button onclick="filter('ranga',this)">RANGI</button>
+</div>
+
+<main class="grid">
+<div class="card" data-type="pakiet"><div class="image">🎅</div><h2>PAKIET MIKOŁAJ</h2><p class="desc">Ranga MIKOŁAJ<br>3 × Klucz Mikołaja<br>2 × Klucz Epicki<br>15 000$</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP / ZAPYTAJ</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">💰</div><h2>PAKIET MILIONER</h2><p class="desc">35 × Epicki<br>35 × Anarchiczny<br>8 × Pety<br>35 × Ely­trowy<br>35 × Rzadki Mikołaja</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP / ZAPYTAJ</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">🔥</div><h2>PAKIET FLAMEFRAGS</h2><p class="desc">Ranga OG na 30 dni<br>10 000$<br>25 × każdego rodzaju klucza</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP / ZAPYTAJ</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">🧝</div><h2>PAKIET ELF</h2><p class="desc">Zawartość pakietu do ustalenia.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP / ZAPYTAJ</a></div>
+
+<div class="card" data-type="pakiet"><div class="image">👑</div><h2>PAKIET BOGACZ</h2><p class="desc">Zawartość pakietu do ustalenia.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">KUP / ZAPYTAJ</a></div>
+
+<div class="card" data-type="klucz"><div class="image">🔮</div><h2>KLUCZ EPICKI</h2><p class="desc">Klucz do epickich nagród.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="klucz"><div class="image">💎</div><h2>KLUCZ ANARCHICZNY</h2><p class="desc">Klucz do wyjątkowych nagród.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="klucz"><div class="image">🐾</div><h2>KLUCZ PETY</h2><p class="desc">Klucz do nagród związanych z petami.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="klucz"><div class="image">🪽</div><h2>KLUCZ ELYTROWY</h2><p class="desc">Klucz do wyjątkowych nagród.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="klucz"><div class="image">🎄</div><h2>KLUCZ RZADKI MIKOŁAJA</h2><p class="desc">Świąteczny klucz do nagród.</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">⭐</div><h2>VIP</h2><p class="desc">Ranga VIP</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">💜</div><h2>GVIP</h2><p class="desc">Ranga GVIP</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">💠</div><h2>SVIP</h2><p class="desc">Ranga SVIP</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">🎅</div><h2>MIKOŁAJ</h2><p class="desc">Ranga Mikołaj</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">🧝</div><h2>ELF</h2><p class="desc">Ranga Elf</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+
+<div class="card" data-type="ranga"><div class="image">🔥</div><h2>OG</h2><p class="desc">Ranga OG</p><div class="price">Cena do ustalenia</div><a class="buy" href="https://discord.gg/uxdhhRWwb" target="_blank">ZAPYTAJ</a></div>
+</main>
+
+<footer>© 2026 crystalGGffa • Oficjalny sklep</footer>
+
+<script>
+function filter(type,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',type!=='all'&&card.dataset.type!==type);
+});
+}
+</script>
+</body>
+</html>
