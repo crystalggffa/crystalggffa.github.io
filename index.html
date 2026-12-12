@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>crystalGGffa | Minecraft</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #30245c;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: 900;
+    color: #a78bfa;
+    text-shadow: 0 0 25px #8b5cf6;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px 80px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #b8b4ce;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #7040d8;
+}
+
+section {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #c4b5fd;
+}
+
+.card {
+    max-width: 550px;
+    margin: 15px auto;
+    padding: 30px;
+    background: #151329;
+    border: 1px solid #49377b;
+    border-radius: 18px;
+}
+
+.ip {
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #88839e;
+    border-top: 1px solid #30245c;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ crystalGGffa</div>
+    <nav>
+        <a href="#start">Start</a>
+        <a href="#serwer">Serwer</a>
+        <a href="#discord">Discord</a>
+    </nav>
+</header>
+
+<div class="hero" id="start">
+    <h1>Witaj na <span>crystalGGffa</span></h1>
+    <p>Dołącz do naszej społeczności Minecraft!</p>
+    <a class="button" href="#serwer">Zagraj teraz</a>
+    <a class="button" href="https://discord.gg/uxdhhRWwb">Discord</a>
+</div>
+
+<section id="serwer">
+    <h2>Dołącz do serwera</h2>
+    <div class="card">
+        <p>Adres naszego serwera Minecraft:</p>
+        <div class="ip" id="serverIP">CrystalGGffa.aternos.me</div>
+        <button class="button" onclick="copyIP()">Kopiuj IP</button>
+    </div>
+</section>
+
+<section id="discord">
+    <h2>Nasza społeczność</h2>
+    <div class="card">
+        <p>Dołącz na naszego Discorda i poznaj innych graczy!</p>
+        <a class="button" href="https://discord.gg/uxdhhRWwb" target="_blank">
+            DOŁĄCZ NA DISCORD
+        </a>
+    </div>
+</section>
+
+<footer>
+    © 2026 crystalGGffa | Minecraft Community
+</footer>
+
+<script>
+function copyIP() {
+    const ip = "CrystalGGffa.aternos.me";
+    navigator.clipboard.writeText(ip)
+        .then(() => alert("Skopiowano IP serwera!"))
+        .catch(() => alert("IP serwera: " + ip));
+}
+</script>
+
+</body>
+</html>
