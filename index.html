@@ -6,382 +6,568 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090611">
 <title>crystalGGffa | Network</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#090611;--panel:#130d20;--purple:#a855f7;--pink:#ec4899;--text:#fff;--muted:#a99bbd;--border:rgba(255,255,255,.09)}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090611;
+ --panel:#120d20;
+ --panel2:#1a1230;
+ --purple:#a855f7;
+ --pink:#ec4899;
+ --cyan:#38bdf8;
+ --text:#f8f5ff;
+ --muted:#aaa0bd;
+ --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 50% -20%,#32134f 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 30%,#a855f711,transparent 30%),radial-gradient(circle at 90% 70%,#ec489911,transparent 30%)}
+body{
+ margin:0;
+ background:
+ radial-gradient(circle at 15% 10%,#35105c55,transparent 35%),
+ radial-gradient(circle at 90% 30%,#5b174455,transparent 30%),
+ var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:20;background:#090611dc;backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-.nav{max-width:1250px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font:900 20px Orbitron;color:white;letter-spacing:1px}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#090611eF;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1250px;margin:auto;padding:16px 22px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.logo{
+ font-family:Orbitron,sans-serif;font-weight:900;
+ font-size:21px;color:white;
+}
 .logo span{color:var(--purple)}
-.navlinks{display:flex;align-items:center;gap:22px}
-.navlinks a{font-size:13px;color:var(--muted);transition:.2s}
+.navlinks{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:var(--muted);font-weight:700}
 .navlinks a:hover{color:white}
-.navbuttons{display:flex;gap:8px}
-.btn{border:1px solid var(--border);border-radius:12px;padding:12px 17px;color:white;background:#ffffff0b;font-weight:800;font-size:12px;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 8px 30px #a855f733}
-.btn.primary{background:linear-gradient(120deg,#9333ea,#db2777);border:0}
-.btn.small{padding:10px 13px}
-.hero{max-width:1150px;margin:auto;padding:105px 22px 85px;text-align:center}
-.eyebrow{display:inline-block;padding:9px 15px;border:1px solid #a855f755;border-radius:30px;color:#d8b4fe;background:#a855f711;font-size:11px;font-weight:900;letter-spacing:2px}
-h1{font:900 clamp(42px,8vw,88px)/1.08 Orbitron;margin:25px 0 20px;letter-spacing:-3px}
-.gradient{background:linear-gradient(100deg,#c084fc,#f472b6,#67e8f9);background-clip:text;color:transparent}
-.hero p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:15px}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;margin-top:65px}
-.stat strong{display:block;font:800 25px Orbitron;color:#d8b4fe}
-.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
-.section{max-width:1200px;margin:auto;padding:65px 22px}
-.section-head{text-align:center;margin-bottom:32px}
-.section-head h2{font:800 clamp(25px,4vw,38px) Orbitron;margin-bottom:12px}
-.section-head p{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#1b1230,#100b19);border:1px solid var(--border);border-radius:20px;padding:25px;transition:.3s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-7px);border-color:#a855f788;box-shadow:0 15px 40px #0007}
-.card-icon{font-size:38px;margin-bottom:18px}
-.card h3{font:800 17px Orbitron;margin-bottom:10px}
-.card p{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px}
-.card .btn{margin-top:20px;width:100%}
-.promo{margin:20px auto 0;max-width:1150px;padding:30px;border:1px solid #a855f755;border-radius:22px;background:linear-gradient(110deg,#5b21b655,#be185d22);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.promo h3{font:800 20px Orbitron;margin-bottom:8px}
-.promo p{font-size:12px;color:var(--muted)}
-.shop-toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}
-.chip{border:1px solid var(--border);background:#ffffff08;color:var(--muted);border-radius:30px;padding:10px 16px;font-size:11px;font-weight:800}
-.chip.active,.chip:hover{background:#9333ea;color:white;border-color:#9333ea}
-.search{display:block;width:min(420px,100%);margin:0 auto 25px;padding:14px 17px;border:1px solid var(--border);background:#130d20;color:white;border-radius:12px;outline:none}
-.search:focus,input:focus{border-color:var(--purple)}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.product{background:linear-gradient(145deg,#1b1230,#100b19);border:1px solid var(--border);border-radius:17px;padding:20px;display:flex;flex-direction:column;transition:.25s}
-.product:hover{transform:translateY(-5px);border-color:#a855f777}
-.product-icon{font-size:34px;margin-bottom:12px}
-.tag{font-size:9px;letter-spacing:1px;color:#d8b4fe;font-weight:900;margin-bottom:10px}
-.product h3{font:800 14px Orbitron;margin-bottom:9px}
-.product p{font-size:11px;line-height:1.7;color:var(--muted);flex:1}
-.price{font:900 21px Orbitron;margin:17px 0}
-.price small{font:500 10px Inter;color:var(--muted)}
-.quantity{display:flex;gap:8px;align-items:center;margin:12px 0}
-.quantity label{font-size:11px;color:var(--muted)}
-.quantity input{width:100%;padding:11px;background:#090611;color:white;border:1px solid #ffffff22;border-radius:9px}
-.product button{width:100%}
-footer{border-top:1px solid var(--border);padding:35px 20px;text-align:center;color:var(--muted);font-size:11px}
-.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(8px)}
+.btn{
+ border:1px solid var(--border);border-radius:12px;
+ padding:12px 17px;color:white;background:#211532;
+ font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--purple)}
+.primary{
+ background:linear-gradient(110deg,#9333ea,#db2777);
+ border:0;box-shadow:0 7px 25px #a855f744;
+}
+.hero{
+ max-width:1250px;margin:auto;padding:105px 22px 85px;
+ text-align:center;
+}
+.eyebrow{
+ display:inline-block;padding:9px 15px;border-radius:30px;
+ color:#e9c8ff;background:#a855f722;
+ border:1px solid #a855f755;font-size:12px;font-weight:800;
+ letter-spacing:2px;
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(38px,8vw,82px);
+ line-height:1.12;margin:24px 0;
+}
+.gradient{
+ background:linear-gradient(90deg,#c084fc,#f472b6,#67e8f9);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:650px;margin:0 auto 28px;color:var(--muted);line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.section{max-width:1250px;margin:auto;padding:55px 22px}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-family:Orbitron,sans-serif;font-size:30px}
+.section-title p{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;
+}
+.mode-card,.product-card,.info-card{
+ background:linear-gradient(145deg,#1b1230,#100b1b);
+ border:1px solid var(--border);border-radius:20px;padding:23px;
+ transition:.25s;
+}
+.mode-card:hover,.product-card:hover,.info-card:hover{
+ transform:translateY(-5px);border-color:#a855f788;
+ box-shadow:0 15px 40px #0005;
+}
+.mode-icon{font-size:38px;margin-bottom:14px}
+.mode-card h3,.product-card h3{margin:8px 0 10px}
+.mode-card p,.product-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.mode-card .btn{width:100%;margin-top:12px}
+.banner{
+ max-width:1200px;margin:15px auto 30px;padding:25px;
+ border:1px solid #a855f755;border-radius:20px;
+ background:linear-gradient(100deg,#6b21a855,#be185d33);
+ text-align:center;
+}
+.banner strong{font-family:Orbitron,sans-serif}
+.shop-controls{
+ display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:25px;
+}
+.shop-controls input{
+ min-width:220px;flex:1;max-width:420px;
+}
+input,select{
+ color:white;background:#0d0916;border:1px solid var(--border);
+ border-radius:11px;padding:12px;outline:none;
+}
+input:focus,select:focus{border-color:var(--purple)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:25px}
+.filter-btn{
+ border:1px solid var(--border);background:#160f24;color:var(--muted);
+ padding:9px 14px;border-radius:30px;font-weight:700;font-size:12px;
+}
+.filter-btn.active{background:#9333ea;color:white;border-color:#9333ea}
+.product-card{display:flex;flex-direction:column;min-height:320px}
+.product-icon{font-size:35px}
+.product-card small{color:#c084fc;font-size:10px;font-weight:900;letter-spacing:1px}
+.product-card p{flex:1}
+.price{font-family:Orbitron,sans-serif;color:#f0abfc;font-size:18px;margin:10px 0}
+.quantity{display:flex;align-items:center;gap:10px;margin:10px 0 14px}
+.quantity label{font-size:11px;font-weight:900;color:var(--muted)}
+.quantity input{width:100%;max-width:110px}
+.product-card button{width:100%}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+footer{
+ border-top:1px solid var(--border);padding:35px 20px;
+ text-align:center;color:var(--muted);font-size:13px;
+}
+.overlay{
+ position:fixed;inset:0;background:#000b;z-index:50;
+ display:none;align-items:center;justify-content:center;padding:15px;
+}
 .overlay.show{display:flex}
-.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#130d20;border:1px solid #a855f755;border-radius:20px;padding:25px;box-shadow:0 20px 80px #000a}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.modal-head h2{font:800 18px Orbitron}
-.close{background:#ffffff12;border:0;color:white;border-radius:9px;padding:9px 12px}
-.cart-row,.order-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
-.cart-row small{color:var(--muted)}
-.total{display:flex;justify-content:space-between;margin:22px 0;font-weight:900;font-size:17px}
-.field{margin:14px 0}
-.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
-.field input,.field select{width:100%;padding:13px;border:1px solid var(--border);background:#090611;color:white;border-radius:10px;outline:none}
-.notice{padding:13px;border:1px solid #f59e0b55;background:#f59e0b11;color:#fcd34d;border-radius:10px;font-size:11px;line-height:1.6;margin:15px 0}
-.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#211333;border:1px solid #a855f7;color:white;padding:13px 20px;border-radius:12px;z-index:100;font-size:12px;transition:.3s}
+.modal{
+ width:min(620px,100%);max-height:90vh;overflow:auto;
+ background:#130d20;border:1px solid #a855f755;
+ border-radius:20px;padding:24px;
+ box-shadow:0 20px 80px #0009;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-head h2{font-family:Orbitron,sans-serif;font-size:20px}
+.close{background:#2a1c3c;border:0;color:white;border-radius:9px;padding:9px 13px}
+.cart-item{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:13px 0;border-bottom:1px solid var(--border);
+}
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.cart-item button{background:#3a142c;color:#fda4af;border:0;border-radius:8px;padding:8px}
+.total{
+ display:flex;justify-content:space-between;
+ font-size:20px;font-weight:900;margin:22px 0;
+}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:12px;color:var(--muted);font-weight:800}
+.field input,.field select{width:100%}
+.full{width:100%}
+.order{
+ background:#1b1230;border:1px solid var(--border);
+ padding:14px;border-radius:12px;margin:10px 0;
+}
+.order small{color:var(--muted)}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;z-index:100;
+ background:#211532;border:1px solid #a855f7;
+ padding:13px 20px;border-radius:12px;transition:.25s;
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:750px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:15px}.navlinks a{font-size:11px}.hero{padding-top:75px}.stats{gap:25px}.promo{margin:15px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .nav{flex-wrap:wrap}
+ .navlinks{order:3;width:100%;justify-content:center}
+ .hero{padding-top:70px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<nav class="nav">
-<a class="logo" href="#start">CRYSTAL<span>GGFFA</span></a>
-<div class="navlinks">
-<a href="#start">START</a><a href="#modes">TRYBY</a><a href="#shop">SKLEP</a><a href="#info">INFO</a>
-<a href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">DISCORD</a>
-</div>
-<div class="navbuttons">
-<button class="btn small" onclick="openOrders()">📦 Zamówienia</button>
-<button class="btn primary small" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
-</div>
-</nav>
+ <nav class="nav">
+  <a class="logo" href="#start">crystal<span>GGffa</span></a>
+  <div class="navlinks">
+   <a href="#start">START</a>
+   <a href="#tryby">TRYBY</a>
+   <a href="#sklep">SKLEP</a>
+   <a href="#info">INFO</a>
+   <a href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">DISCORD</a>
+  </div>
+  <div style="display:flex;gap:8px">
+   <button class="btn" onclick="openOrders()">Zamówienia</button>
+   <button class="btn primary" onclick="openCart()">Koszyk (<span id="cartCount">0</span>)</button>
+  </div>
+ </nav>
 </header>
 
 <main>
 <section class="hero" id="start">
-<span class="eyebrow">✦ CRYSTAL NETWORK ✦</span>
-<h1>ENTER THE<br><span class="gradient">CRYSTAL WORLD</span></h1>
-<p>Wskocz na serwer, poznaj nowe tryby, rywalizuj z innymi graczami i zdobądź wyjątkowe przedmioty w naszym sklepie!</p>
-<div class="hero-actions">
-<button class="btn primary" onclick="copyIP()">⚡ KOPIUJ IP SERWERA</button>
-<a class="btn" href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">💬 DOŁĄCZ NA DISCORD</a>
-</div>
-<div class="stats">
-<div class="stat"><strong>4</strong><span>TRYBY GRY</span></div>
-<div class="stat"><strong>17</strong><span>PRODUKTÓW</span></div>
-<div class="stat"><strong>24/7</strong><span>NETWORK</span></div>
-</div>
+ <div class="eyebrow">✦ CRYSTAL NETWORK ✦</div>
+ <h1>WEJDŹ DO<br><span class="gradient">ŚWIATA CRYSTAL</span></h1>
+ <p>Wybierz swój tryb, rozwijaj się, rywalizuj i zdobywaj wyjątkowe nagrody na crystalGGffa!</p>
+ <div class="hero-actions">
+  <a class="btn primary" href="#tryby">POZNAJ TRYBY</a>
+  <a class="btn" href="#sklep">OTWÓRZ SKLEP</a>
+ </div>
 </section>
 
-<div class="promo">
-<div><h3>🔥 CRYSTAL SHOP</h3><p>Sprawdź pakiety, klucze i rangi dostępne w naszym sklepie.</p></div>
-<button class="btn primary" onclick="document.getElementById('shop').scrollIntoView()">OTWÓRZ SKLEP →</button>
+<div class="banner">
+ <strong>⚡ CRYSTALGGFFA NETWORK</strong>
+ <p style="margin:9px 0 0;color:var(--muted)">IP serwera: <b style="color:white">CrystalGGffa.aternos.me</b></p>
 </div>
 
-<section class="section" id="modes">
-<div class="section-head"><h2>WYBIERZ SWÓJ TRYB</h2><p>Znajdź swój ulubiony sposób na rozgrywkę.</p></div>
-<div class="cards">
-<article class="card"><div class="card-icon">⚔️</div><h3>ANARCHIAFFA</h3><p>Walcz z innymi, zdobywaj kille i pokaż, kto rządzi na arenie.</p><button class="btn primary" onclick="selectMode('AnarchiaFFA')">OTWÓRZ SKLEP</button></article>
-<article class="card"><div class="card-icon">💎</div><h3>BOXPVP</h3><p>Walcz na arenie, rozwijaj ekwipunek i zdobywaj przewagę.</p><button class="btn primary" onclick="selectMode('BoxPvP')">OTWÓRZ SKLEP</button></article>
-<article class="card"><div class="card-icon">🌌</div><h3>SKYGEN</h3><p>Rozwijaj swoją wyspę i zdobywaj coraz lepsze zasoby.</p><button class="btn primary" onclick="selectMode('SkyGen')">OTWÓRZ SKLEP</button></article>
-<article class="card"><div class="card-icon">🥊</div><h3>DUELS</h3><p>Sprawdź swoje umiejętności w pojedynkach z innymi graczami.</p><a class="btn" href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">WIĘCEJ NA DISCORD</a></article>
-</div>
+<section class="section" id="tryby">
+ <div class="section-title">
+  <h2>WYBIERZ SWÓJ TRYB</h2>
+  <p>Znajdź tryb, który pasuje do Twojego stylu gry.</p>
+ </div>
+ <div class="grid">
+  <article class="mode-card">
+   <div class="mode-icon">⚔️</div>
+   <h3>AnarchiaFFA</h3>
+   <p>Walcz z innymi graczami, zdobywaj kille i rozwijaj swoją postać.</p>
+   <button class="btn primary" onclick="selectMode('AnarchiaFFA')">OTWÓRZ SKLEP</button>
+  </article>
+  <article class="mode-card">
+   <div class="mode-icon">🧱</div>
+   <h3>BoxPvP</h3>
+   <p>Wskocz do walki, ulepszaj ekwipunek i pokaż swoje umiejętności.</p>
+   <button class="btn primary" onclick="selectMode('BoxPvP')">OTWÓRZ SKLEP</button>
+  </article>
+  <article class="mode-card">
+   <div class="mode-icon">💎</div>
+   <h3>SkyGen</h3>
+   <p>Rozwijaj swoją wyspę i zdobywaj kolejne możliwości.</p>
+   <button class="btn primary" onclick="selectMode('SkyGen')">OTWÓRZ SKLEP</button>
+  </article>
+  <article class="mode-card">
+   <div class="mode-icon">🏆</div>
+   <h3>Duels</h3>
+   <p>Sprawdź swoje umiejętności w pojedynkach. Ten tryb nie posiada sklepu.</p>
+   <a class="btn" href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">DOŁĄCZ NA DISCORD</a>
+  </article>
+ </div>
 </section>
 
-<section class="section" id="shop">
-<div class="section-head"><h2>CRYSTAL <span class="gradient">SHOP</span></h2><p>Wybierz tryb, kategorię i ilość produktów.</p></div>
-<div class="shop-toolbar" id="modeButtons">
-<button class="chip active" onclick="selectMode('AnarchiaFFA')">ANARCHIAFFA</button>
-<button class="chip" onclick="selectMode('BoxPvP')">BOXPVP</button>
-<button class="chip" onclick="selectMode('SkyGen')">SKYGEN</button>
-</div>
-<div class="shop-toolbar" id="categoryButtons">
-<button class="chip active" onclick="setCategory('Wszystko',this)">WSZYSTKO</button>
-<button class="chip" onclick="setCategory('Pakiet',this)">PAKIETY</button>
-<button class="chip" onclick="setCategory('Klucz',this)">KLUCZE</button>
-<button class="chip" onclick="setCategory('Ranga',this)">RANGI</button>
-</div>
-<input class="search" id="search" placeholder="🔎 Szukaj produktu..." oninput="renderProducts()">
-<div class="products" id="products"></div>
+<section class="section" id="sklep">
+ <div class="section-title">
+  <h2>CRYSTAL SHOP</h2>
+  <p>Wybierz produkty i dodaj je do koszyka.</p>
+  <p>Aktualny tryb: <strong id="currentModeLabel" style="color:#d8b4fe">AnarchiaFFA</strong></p>
+ </div>
+
+ <div class="shop-controls">
+  <input id="search" type="search" placeholder="🔎 Szukaj produktu..." oninput="renderProducts()">
+ </div>
+ <div class="filters">
+  <button class="filter-btn active" onclick="setCategory('Wszystko',this)">Wszystko</button>
+  <button class="filter-btn" onclick="setCategory('Pakiety',this)">Pakiety</button>
+  <button class="filter-btn" onclick="setCategory('Klucze',this)">Klucze</button>
+  <button class="filter-btn" onclick="setCategory('Rangi',this)">Rangi</button>
+ </div>
+ <div class="grid" id="products"></div>
 </section>
 
 <section class="section" id="info">
-<div class="section-head"><h2>JAK DOŁĄCZYĆ?</h2><p>To tylko kilka prostych kroków.</p></div>
-<div class="cards">
-<div class="card"><div class="card-icon">🎮</div><h3>1. URUCHOM MINECRAFT</h3><p>Włącz Minecraft i przejdź do listy serwerów multiplayer.</p></div>
-<div class="card"><div class="card-icon">🌐</div><h3>2. DODAJ SERWER</h3><p>Wpisz adres CrystalGGffa.aternos.me.</p><button class="btn" onclick="copyIP()">KOPIUJ IP</button></div>
-<div class="card"><div class="card-icon">🚀</div><h3>3. DOŁĄCZ DO GRY</h3><p>Połącz się z serwerem i wybierz swój tryb.</p><a class="btn" href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">DISCORD</a></div>
-</div>
+ <div class="section-title">
+  <h2>INFORMACJE</h2>
+  <p>Wszystko, czego potrzebujesz, aby dołączyć do Crystal.</p>
+ </div>
+ <div class="grid">
+  <div class="info-card">
+   <div class="mode-icon">🌐</div>
+   <h3>Adres serwera</h3>
+   <p>CrystalGGffa.aternos.me</p>
+   <button class="btn" onclick="copyText('CrystalGGffa.aternos.me')">KOPIUJ IP</button>
+  </div>
+  <div class="info-card">
+   <div class="mode-icon">💬</div>
+   <h3>Discord</h3>
+   <p>Dołącz do społeczności CrystalGGffa.</p>
+   <a class="btn primary" href="https://discord.gg/uxdhhRWwb" target="_blank" rel="noopener">DOŁĄCZ</a>
+  </div>
+ </div>
 </section>
 </main>
 
 <footer>
-<div class="logo">CRYSTAL<span>GGFFA</span></div>
-<p style="margin-top:12px">Minecraft Network • CrystalGGffa.aternos.me</p>
-<p style="margin-top:8px">© 2026 crystalGGffa. Wszystkie prawa zastrzeżone.</p>
+ <div class="logo">crystal<span>GGffa</span></div>
+ <p>© 2026 crystalGGffa Network. Wszystkie prawa zastrzeżone.</p>
+ <p>Sklep demonstracyjny — złożenie zamówienia nie oznacza dokonania płatności.</p>
 </footer>
 
-<div class="overlay" id="cartOverlay" onclick="overlayClose(event,'cartOverlay')">
-<div class="modal">
-<div class="modal-head"><h2>🛒 TWÓJ KOSZYK</h2><button class="close" onclick="closeOverlay('cartOverlay')">✕</button></div>
-<div id="cartItems"></div>
-<div class="total"><span>RAZEM</span><span id="cartTotal">0,00 zł</span></div>
-<button class="btn primary" style="width:100%" onclick="openCheckout()">PRZEJDŹ DO ZAMÓWIENIA</button>
-</div>
-</div>
-
-<div class="overlay" id="checkoutOverlay" onclick="overlayClose(event,'checkoutOverlay')">
-<div class="modal">
-<div class="modal-head"><h2>📦 ZAMÓWIENIE</h2><button class="close" onclick="closeOverlay('checkoutOverlay')">✕</button></div>
-<div class="field"><label>TWÓJ NICK MINECRAFT</label><input id="minecraftNick" maxlength="16" placeholder="Wpisz nick"></div>
-<div class="field"><label>METODA PŁATNOŚCI (DEMO)</label>
-<select id="paymentMethod"><option>BLIK</option><option>Przelew bankowy</option><option>PayPal</option><option>PaySafeCard</option><option>Inna metoda</option></select>
-</div>
-<div class="notice">To jest demonstracyjny formularz zamówienia. Nie pobiera pieniędzy i nie realizuje płatności. Nie wpisuj tutaj kodów BLIK, danych karty ani kodów PaySafeCard.</div>
-<div class="total"><span>DO ZAPŁATY</span><span id="checkoutTotal">0,00 zł</span></div>
-<button class="btn primary" style="width:100%" onclick="submitOrder()">UTWÓRZ ZAMÓWIENIE</button>
-</div>
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>TWÓJ KOSZYK</h2>
+   <button class="close" onclick="closeOverlay('cartOverlay')">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total"><span>RAZEM</span><span id="cartTotal">0,00 PLN</span></div>
+  <button class="btn primary full" onclick="openCheckout()">PRZEJDŹ DO ZAMÓWIENIA</button>
+  <button class="btn full" style="margin-top:9px" onclick="clearCart()">WYCZYŚĆ KOSZYK</button>
+ </div>
 </div>
 
-<div class="overlay" id="ordersOverlay" onclick="overlayClose(event,'ordersOverlay')">
-<div class="modal">
-<div class="modal-head"><h2>📦 TWOJE ZAMÓWIENIA</h2><button class="close" onclick="closeOverlay('ordersOverlay')">✕</button></div>
-<div id="ordersList"></div>
+<div class="overlay" id="checkoutOverlay" onclick="outsideClose(event,'checkoutOverlay')">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>SKŁADANIE ZAMÓWIENIA</h2>
+   <button class="close" onclick="closeOverlay('checkoutOverlay')">✕</button>
+  </div>
+  <div class="field">
+   <label>TWÓJ NICK MINECRAFT</label>
+   <input id="minecraftNick" maxlength="16" placeholder="Wpisz nick Minecraft">
+  </div>
+  <div class="field">
+   <label>METODA PŁATNOŚCI (DEMO)</label>
+   <select id="paymentMethod">
+    <option value="BLIK">BLIK — DEMO</option>
+    <option value="Przelew">Przelew — DEMO</option>
+    <option value="PayPal">PayPal — DEMO</option>
+    <option value="PSC">PaySafeCard — DEMO</option>
+    <option value="Inna">Inna metoda — DEMO</option>
+   </select>
+  </div>
+  <p style="color:var(--muted);font-size:12px;line-height:1.7">To wersja demonstracyjna. Nie wpisuj danych płatniczych ani kodów. Zamówienie zostanie zapisane lokalnie, ale płatność nie zostanie wykonana.</p>
+  <div class="total"><span>DO ZAPŁATY</span><span id="checkoutTotal">0,00 PLN</span></div>
+  <button class="btn primary full" onclick="submitOrder()">UTWÓRZ ZAMÓWIENIE</button>
+ </div>
 </div>
+
+<div class="overlay" id="ordersOverlay" onclick="outsideClose(event,'ordersOverlay')">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>MOJE ZAMÓWIENIA</h2>
+   <button class="close" onclick="closeOverlay('ordersOverlay')">✕</button>
+  </div>
+  <div id="ordersList"></div>
+ </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const products=[
-{id:1,name:"PAKIET MIKOŁAJ",category:"Pakiet",price:59.99,icon:"🎅",desc:"Ranga MIKOŁAJ, 3× klucz rzadki Mikołaja, 2× klucz epicki i 15 000$."},
-{id:2,name:"PAKIET MILIONER",category:"Pakiet",price:99.99,icon:"💰",desc:"35× klucz epicki, 35× anarchiczny, 8× pety, 35× elytrowy i 35× rzadki Mikołaja."},
-{id:3,name:"PAKIET FLAMEFRAGS",category:"Pakiet",price:79.99,icon:"🔥",desc:"Ranga OG na 30 dni, 10 000$ i po 25 sztuk każdego rodzaju klucza."},
-{id:4,name:"PAKIET ELF",category:"Pakiet",price:29.99,icon:"🧝",desc:"Ranga ELF na 30 dni, 5× epicki, 3× pety, 5 000$ i 2× elytrowy."},
-{id:5,name:"PAKIET BOGACZ",category:"Pakiet",price:59.99,icon:"👑",desc:"Ranga GVIP na 30 dni, 10× epicki, 10× anarchiczny, 5× pety, 10 000$ i 5× elytrowy."},
-{id:6,name:"PAKIET POLSKI",category:"Pakiet",price:69.99,icon:"🇵🇱",desc:"Ranga POLSKI na 30 dni, klucze, 25 000$, Polska Skrzynia i specjalny prefix 🇵🇱."},
-{id:7,name:"KLUCZ EPICKI",category:"Klucz",price:5.99,icon:"🔑",desc:"Klucz do epickiej skrzyni."},
-{id:8,name:"KLUCZ ANARCHICZNY",category:"Klucz",price:7.99,icon:"🗝️",desc:"Klucz do anarchicznej skrzyni."},
-{id:9,name:"KLUCZ PETY",category:"Klucz",price:8.99,icon:"🐾",desc:"Klucz do skrzyni z petami."},
-{id:10,name:"KLUCZ ELYTROWY",category:"Klucz",price:15.99,icon:"🪽",desc:"Klucz do elytrowej skrzyni."},
-{id:11,name:"KLUCZ RZADKI MIKOŁAJA",category:"Klucz",price:9.99,icon:"🎄",desc:"Rzadki klucz w świątecznym stylu."},
-{id:12,name:"RANGA VIP",category:"Ranga",price:14.00,icon:"⭐",desc:"Ranga VIP."},
-{id:13,name:"RANGA GVIP",category:"Ranga",price:20.00,icon:"💜",desc:"Ranga GVIP."},
-{id:14,name:"RANGA SVIP",category:"Ranga",price:18.00,icon:"💎",desc:"Ranga SVIP."},
-{id:15,name:"RANGA MIKOŁAJ",category:"Ranga",price:35.00,icon:"🎅",desc:"Świąteczna ranga MIKOŁAJ."},
-{id:16,name:"RANGA ELF",category:"Ranga",price:15.00,icon:"🧝",desc:"Świąteczna ranga ELF."},
-{id:17,name:"RANGA OG",category:"Ranga",price:45.00,icon:"🔥",desc:"Wyjątkowa ranga OG."}
+ {id:1,name:"PAKIET MIKOŁAJ",category:"Pakiety",price:59.99,icon:"🎅",desc:"Ranga MIKOŁAJ, 3× Klucz Rzadki Mikołaja, 2× Klucz Epicki i 15 000$."},
+ {id:2,name:"PAKIET MILIONER",category:"Pakiety",price:99.99,icon:"💰",desc:"35× Epicki, 35× Anarchiczny, 8× Pety, 35× Elytrowy i 35× Mikołaj."},
+ {id:3,name:"PAKIET FLAMEFRAGS",category:"Pakiety",price:79.99,icon:"🔥",desc:"Ranga OG na 30 dni, 10 000$ i 25× każdego rodzaju klucza."},
+ {id:4,name:"PAKIET ELF",category:"Pakiety",price:29.99,icon:"🧝",desc:"Ranga ELF na 30 dni, 5× Epicki, 3× Pety, 5 000$ i 2× Elytrowy."},
+ {id:5,name:"PAKIET BOGACZ",category:"Pakiety",price:59.99,icon:"👑",desc:"GVIP na 30 dni, 10× Epicki, 10× Anarchiczny, 5× Pety, 10 000$ i 5× Elytrowy."},
+ {id:6,name:"PAKIET POLSKI",category:"Pakiety",price:69.99,icon:"🇵🇱",desc:"POLSKI na 30 dni, klucze, 25 000$, Polska Skrzynia i prefix 🇵🇱."},
+ {id:7,name:"KLUCZ EPICKI",category:"Klucze",price:5.99,icon:"🔑",desc:"Klucz do skrzyni epickiej."},
+ {id:8,name:"KLUCZ ANARCHICZNY",category:"Klucze",price:7.99,icon:"⚔️",desc:"Klucz do skrzyni anarchicznej."},
+ {id:9,name:"KLUCZ PETY",category:"Klucze",price:8.99,icon:"🐾",desc:"Klucz do skrzyni z petami."},
+ {id:10,name:"KLUCZ ELYTROWY",category:"Klucze",price:15.99,icon:"🪽",desc:"Klucz do skrzyni elytrowej."},
+ {id:11,name:"KLUCZ RZADKI MIKOŁAJA",category:"Klucze",price:9.99,icon:"🎄",desc:"Świąteczny klucz do rzadkiej skrzyni."},
+ {id:12,name:"RANGA VIP",category:"Rangi",price:14.00,icon:"⭐",desc:"Ranga VIP na serwerze."},
+ {id:13,name:"RANGA GVIP",category:"Rangi",price:20.00,icon:"💎",desc:"Ranga GVIP na serwerze."},
+ {id:14,name:"RANGA SVIP",category:"Rangi",price:18.00,icon:"🌟",desc:"Ranga SVIP na serwerze."},
+ {id:15,name:"RANGA MIKOŁAJ",category:"Rangi",price:35.00,icon:"🎅",desc:"Świąteczna ranga MIKOŁAJ."},
+ {id:16,name:"RANGA ELF",category:"Rangi",price:15.00,icon:"🧝",desc:"Świąteczna ranga ELF."},
+ {id:17,name:"RANGA OG",category:"Rangi",price:45.00,icon:"👑",desc:"Wyjątkowa ranga OG."}
 ];
 
 let currentMode="AnarchiaFFA";
 let currentCategory="Wszystko";
-let cart=loadJSON("crystal_cart",[]);
-let toastTimer;
+let cart=loadStorage("crystal_cart",[]);
+let orders=loadStorage("crystal_orders",[]);
 
-function loadJSON(key,fallback){
-try{const value=JSON.parse(localStorage.getItem(key)||"null");return value??fallback}
-catch(e){return fallback}
+function loadStorage(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return Array.isArray(value)?value:fallback;
+ }catch(e){return fallback}
 }
 function saveCart(){localStorage.setItem("crystal_cart",JSON.stringify(cart))}
-function money(value){return Number(value).toLocaleString("pl-PL",{style:"currency",currency:"PLN"})}
-function total(){return cart.reduce((sum,item)=>sum+item.price*item.qty,0)}
+function saveOrders(){localStorage.setItem("crystal_orders",JSON.stringify(orders))}
+function money(value){return Number(value).toFixed(2).replace(".",",")}
 function showToast(message){
-const el=document.getElementById("toast");
-el.textContent=message;el.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 }
-function copyIP(){
-const ip="CrystalGGffa.aternos.me";
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(ip).then(()=>showToast("Skopiowano IP serwera!")).catch(()=>showToast("IP serwera: "+ip));
-}else{showToast("IP serwera: "+ip)}
+function copyText(text){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>showToast("Skopiowano!")).catch(()=>showToast(text));
+ }else{showToast(text)}
 }
 function selectMode(mode){
-currentMode=mode;
-document.querySelectorAll("#modeButtons .chip").forEach(button=>{
-button.classList.toggle("active",button.textContent.trim().toLowerCase()===mode.toLowerCase());
-});
-document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-renderProducts();
+ currentMode=mode;
+ document.getElementById("currentModeLabel").textContent=mode;
+ renderProducts();
+ document.getElementById("sklep").scrollIntoView({behavior:"smooth"});
 }
 function setCategory(category,button){
-currentCategory=category;
-document.querySelectorAll("#categoryButtons .chip").forEach(x=>x.classList.remove("active"));
-button.classList.add("active");
-renderProducts();
+ currentCategory=category;
+ document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
 }
-
 function renderProducts(){
-const query=document.getElementById("search").value.toLowerCase();
-const filtered=products.filter(p=>
-(currentCategory==="Wszystko"||p.category===currentCategory)&&
-(p.name.toLowerCase().includes(query)||p.desc.toLowerCase().includes(query))
-);
-const root=document.getElementById("products");
-if(!filtered.length){
-root.innerHTML='<div class="empty">Nie znaleziono produktów.</div>';
-return;
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const filtered=products.filter(p=>
+  (currentCategory==="Wszystko"||p.category===currentCategory)&&
+  (p.name.toLowerCase().includes(query)||p.desc.toLowerCase().includes(query))
+ );
+ const root=document.getElementById("products");
+ if(!filtered.length){
+  root.innerHTML='<div class="empty">Nie znaleziono produktów.</div>';
+  return;
+ }
+ root.innerHTML=filtered.map(p=>`
+  <article class="product-card">
+   <div class="product-icon">${p.icon}</div>
+   <small>${p.category.toUpperCase()} • ${currentMode.toUpperCase()}</small>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="price">${money(p.price)} PLN / SZT.</div>
+   <div class="quantity">
+    <label for="qty-${p.id}">ILOŚĆ:</label>
+    <input id="qty-${p.id}" type="number" min="1" max="999999" step="1" value="1">
+   </div>
+   <button class="btn primary" onclick="addToCart(${p.id},document.getElementById('qty-${p.id}').value)">DODAJ DO KOSZYKA</button>
+  </article>
+ `).join("");
 }
-root.innerHTML=filtered.map(p=>
-'<article class="product">'+
-'<div class="product-icon">'+p.icon+'</div>'+
-'<span class="tag">'+p.category.toUpperCase()+' • '+currentMode.toUpperCase()+'</span>'+
-'<h3>'+p.name+'</h3>'+
-'<p>'+p.desc+'</p>'+
-'<div class="price">'+money(p.price)+' <small>PLN / SZT.</small></div>'+
-'<div class="quantity">'+
-'<label for="qty-'+p.id+'">ILOŚĆ:</label>'+
-'<input id="qty-'+p.id+'" type="number" min="1" max="999999" step="1" value="1">'+
-'</div>'+
-'<button class="btn primary" onclick="addToCart('+p.id+',document.getElementById(\'qty-'+p.id+'\').value)">DODAJ DO KOSZYKA</button>'+
-'</article>'
-).join("");
+function addToCart(id,quantity=1){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ const qty=Number(quantity);
+ if(!Number.isSafeInteger(qty)||qty<1||qty>999999){
+  showToast("Wpisz poprawną ilość od 1 do 999999.");
+  return;
+ }
+ const existing=cart.find(x=>x.id===id&&x.mode===currentMode);
+ if(existing){
+  if(existing.qty+qty>999999){
+   showToast("Przekroczono maksymalną ilość.");
+   return;
+  }
+  existing.qty+=qty;
+ }else{
+  cart.push({...p,mode:currentMode,qty:qty});
+ }
+ saveCart();
+ updateCartCount();
+ showToast("Dodano "+qty+" × "+p.name+"!");
 }
-
-function addToCart(id,quantity){
-const p=products.find(x=>x.id===id);
-if(!p)return;
-const qty=Number(quantity);
-if(!Number.isSafeInteger(qty)||qty<1||qty>999999){
-showToast("Wpisz poprawną ilość od 1 do 999999.");
-return;
+function cartTotal(){
+ return cart.reduce((sum,item)=>sum+item.price*item.qty,0);
 }
-const existing=cart.find(x=>x.id===id&&x.mode===currentMode);
-if(existing){
-if(existing.qty+qty>999999){
-showToast("Przekroczono maksymalną ilość.");
-return;
-}
-existing.qty+=qty;
-}else{
-cart.push({...p,mode:currentMode,qty:qty});
-}
-saveCart();
-updateCartCount();
-showToast("Dodano "+qty+" × "+p.name+"!");
-}
-
 function updateCartCount(){
-document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
 }
 function openCart(){
-renderCart();
-document.getElementById("cartOverlay").classList.add("show");
+ renderCart();
+ document.getElementById("cartOverlay").classList.add("show");
 }
 function renderCart(){
-const root=document.getElementById("cartItems");
-if(!cart.length)root.innerHTML='<div class="empty">Twój koszyk jest pusty. 🛒</div>';
-else root.innerHTML=cart.map((item,index)=>
-'<div class="cart-row">'+
-'<div><strong>'+item.name+'</strong><br><small>'+item.mode+' • '+item.qty+' szt.</small></div>'+
-'<div style="text-align:right">'+money(item.price*item.qty)+'<br>'+
-'<button class="close" style="margin-top:5px" onclick="removeCart('+index+')">Usuń</button></div>'+
-'</div>'
-).join("");
-document.getElementById("cartTotal").textContent=money(total());
+ const root=document.getElementById("cartItems");
+ if(!cart.length){
+  root.innerHTML='<div class="empty">Twój koszyk jest pusty.</div>';
+ }else{
+  root.innerHTML=cart.map((item,index)=>`
+   <div class="cart-item">
+    <div><b>${item.icon} ${item.name}</b>
+     <small>${item.mode} • ${item.qty} szt. × ${money(item.price)} PLN</small>
+    </div>
+    <div style="text-align:right">
+     <b>${money(item.price*item.qty)} PLN</b><br>
+     <button onclick="removeCartItem(${index})">Usuń</button>
+    </div>
+   </div>
+  `).join("");
+ }
+ document.getElementById("cartTotal").textContent=money(cartTotal())+" PLN";
 }
-function removeCart(index){
-cart.splice(index,1);
-saveCart();updateCartCount();renderCart();
+function removeCartItem(index){
+ cart.splice(index,1);
+ saveCart();updateCartCount();renderCart();
+}
+function clearCart(){
+ cart=[];
+ saveCart();updateCartCount();renderCart();
+ showToast("Koszyk wyczyszczony.");
 }
 function openCheckout(){
-if(!cart.length){showToast("Koszyk jest pusty!");return}
-closeOverlay("cartOverlay");
-document.getElementById("checkoutTotal").textContent=money(total());
-document.getElementById("checkoutOverlay").classList.add("show");
+ if(!cart.length){showToast("Koszyk jest pusty.");return}
+ document.getElementById("checkoutTotal").textContent=money(cartTotal())+" PLN";
+ closeOverlay("cartOverlay");
+ document.getElementById("checkoutOverlay").classList.add("show");
 }
-function closeOverlay(id){document.getElementById(id).classList.remove("show")}
-function overlayClose(event,id){if(event.target.id===id)closeOverlay(id)}
-
 function submitOrder(){
-const nick=document.getElementById("minecraftNick").value.trim();
-if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){
-showToast("Wpisz poprawny nick Minecraft (3–16 znaków).");
-return;
-}
-if(!cart.length){showToast("Koszyk jest pusty.");return}
-const orderId="CR-"+Date.now().toString(36).toUpperCase();
-const payment=document.getElementById("paymentMethod").value;
-const order={
-id:orderId,nick:nick,payment:payment,
-products:cart.map(x=>({...x})),total:total(),
-date:new Date().toLocaleString("pl-PL"),
-status:"Oczekuje na płatność"
-};
-const orders=loadJSON("crystal_orders",[]);
-orders.unshift(order);
-localStorage.setItem("crystal_orders",JSON.stringify(orders));
-cart=[];saveCart();updateCartCount();
-closeOverlay("checkoutOverlay");
-showToast("Utworzono zamówienie "+orderId);
-alert("ZAMÓWIENIE CRYSTALGGFFA\n\nNumer: "+orderId+"\nNick: "+nick+"\nSuma: "+money(order.total)+"\n\nZamówienie zapisano w tej przeglądarce.\nPłatność nie została wykonana.");
-window.open("https://discord.gg/uxdhhRWwb","_blank","noopener");
+ const nick=document.getElementById("minecraftNick").value.trim();
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){
+  showToast("Wpisz poprawny nick Minecraft (3–16 znaków).");
+  return;
+ }
+ if(!cart.length){
+  showToast("Koszyk jest pusty.");
+  closeOverlay("checkoutOverlay");
+  return;
+ }
+ const orderId="CR-"+Date.now().toString(36).toUpperCase();
+ const order={
+  id:orderId,
+  nick:nick,
+  payment:document.getElementById("paymentMethod").value,
+  items:cart.map(item=>({...item})),
+  total:cartTotal(),
+  status:"Oczekuje na płatność",
+  date:new Date().toLocaleString("pl-PL")
+ };
+ orders.unshift(order);
+ saveOrders();
+ cart=[];
+ saveCart();
+ updateCartCount();
+ closeOverlay("checkoutOverlay");
+ document.getElementById("minecraftNick").value="";
+ showToast("Utworzono zamówienie "+orderId);
+ openOrders();
 }
 function openOrders(){
-const orders=loadJSON("crystal_orders",[]);
-const root=document.getElementById("ordersList");
-if(!orders.length){
-root.innerHTML='<div class="empty">Nie masz jeszcze żadnych zamówień. 🛒</div>';
-}else{
-root.innerHTML=orders.map(order=>
-'<article class="product" style="margin-bottom:13px">'+
-'<span class="tag">'+order.status+'</span>'+
-'<h3>'+order.id+'</h3>'+
-'<p>Nick: '+order.nick+'<br>Data: '+order.date+'<br>Metoda: '+order.payment+'</p>'+
-'<p style="margin-top:10px">'+order.products.map(p=>p.name+" × "+p.qty+" ("+p.mode+")").join("<br>")+'</p>'+
-'<div class="total"><span>SUMA</span><span>'+money(order.total)+'</span></div>'+
-'</article>'
-).join("");
+ const root=document.getElementById("ordersList");
+ if(!orders.length){
+  root.innerHTML='<div class="empty">Nie masz jeszcze żadnych zamówień w tej przeglądarce.</div>';
+ }else{
+  root.innerHTML=orders.map(order=>`
+   <div class="order">
+    <b>${order.id}</b>
+    <p>Nick: ${escapeHTML(order.nick)}</p>
+    <p>Kwota: <b>${money(order.total)} PLN</b></p>
+    <p>Status: ${escapeHTML(order.status)}</p>
+    <small>${escapeHTML(order.date)} • ${escapeHTML(order.payment)} (DEMO)</small>
+    <details style="margin-top:10px">
+     <summary>Produkty</summary>
+     ${order.items.map(item=>`<p>${escapeHTML(item.name)} × ${item.qty} (${escapeHTML(item.mode)})</p>`).join("")}
+    </details>
+   </div>
+  `).join("");
+ }
+ document.getElementById("ordersOverlay").classList.add("show");
 }
-document.getElementById("ordersOverlay").classList.add("show");
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+function closeOverlay(id){
+ document.getElementById(id).classList.remove("show");
+}
+function outsideClose(event,id){
+ if(event.target.id===id)closeOverlay(id);
 }
 renderProducts();
 updateCartCount();
