@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYSTALGGFFA | ADMIN PANEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090611;color:#fff;font-family:Inter,sans-serif;min-height:100vh}
+header{padding:20px 5%;border-bottom:1px solid #ffffff15;background:#100b19;display:flex;justify-content:space-between;align-items:center}
+.logo{font:900 20px Orbitron}.logo span{color:#a855f7}
+main{max-width:1150px;margin:auto;padding:45px 20px}
+h1{font:900 clamp(25px,5vw,40px) Orbitron;margin-bottom:12px}
+.sub{color:#a99bbd;font-size:13px;margin-bottom:30px}
+.panel{background:#150e22;border:1px solid #ffffff15;border-radius:17px;padding:24px;margin-bottom:20px}
+input,select{background:#090611;color:white;border:1px solid #ffffff22;border-radius:10px;padding:13px;width:100%;outline:none}
+input:focus,select:focus{border-color:#a855f7}
+button{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(110deg,#9333ea,#db2777);color:white;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+.login{max-width:400px;margin:80px auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:20px}
+.stat{background:#150e22;border:1px solid #ffffff15;padding:20px;border-radius:15px}
+.stat span{font-size:11px;color:#a99bbd}
+.stat strong{display:block;font:800 25px Orbitron;margin-top:12px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input{flex:1;min-width:180px}
+.order{background:#100b19;border:1px solid #ffffff12;border-radius:13px;padding:18px;margin-top:13px}
+.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order h3{font:800 14px Orbitron;margin-bottom:9px}
+.order p{font-size:12px;color:#b9abc9;line-height:1.8}
+.status{color:#d8b4fe;font-size:11px;font-weight:800}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{font-size:10px;padding:9px 12px}
+.secondary{background:#30213f}
+.danger{background:#991b1b}
+.hidden{display:none!important}
+.notice{color:#fcd34d;font-size:11px;line-height:1.6;margin-top:15px}
+.empty{text-align:center;padding:35px;color:#a99bbd}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CRYSTAL<span>GGFFA</span> <small style="font-size:10px;color:#a99bbd">ADMIN</small></div>
+ <button id="logout" class="hidden" onclick="logout()">WYLOGUJ</button>
+</header>
+
+<main>
+ <section id="loginScreen" class="login panel">
+  <h1>ADMIN LOGIN</h1>
+  <p class="sub">Panel zarządzania crystalGGffa</p>
+  <input id="password" type="password" placeholder="Hasło demonstracyjne">
+  <button style="width:100%;margin-top:13px" onclick="login()">ZALOGUJ</button>
+  <p class="notice">Wersja demonstracyjna. Nie używaj prawdziwego hasła. Hasło jest widoczne w kodzie strony i nie zabezpiecza danych.</p>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <h1>PANEL ADMINISTRATORA</h1>
+  <p class="sub">Zarządzanie zamówieniami crystalGGffa</p>
+
+  <div class="stats">
+   <div class="stat"><span>WSZYSTKIE ZAMÓWIENIA</span><strong id="allCount">0</strong></div>
+   <div class="stat"><span>OCZEKUJĄCE</span><strong id="pendingCount">0</strong></div>
+   <div class="stat"><span>ZREALIZOWANE</span><strong id="doneCount">0</strong></div>
+   <div class="stat"><span>ŁĄCZNA WARTOŚĆ</span><strong id="sumValue">0 zł</strong></div>
+  </div>
+
+  <div class="panel">
+   <div class="toolbar">
+    <input id="search" placeholder="Szukaj po nicku lub numerze CR..." oninput="renderOrders()">
+    <select id="filter" onchange="renderOrders()">
+     <option value="all">Wszystkie statusy</option>
+     <option value="Oczekuje na płatność">Oczekujące</option>
+     <option value="Opłacone">Opłacone</option>
+     <option value="Zrealizowane">Zrealizowane</option>
+     <option value="Anulowane">Anulowane</option>
+    </select>
+   </div>
+   <div id="orders"></div>
+  </div>
+  <p class="notice">Dane pochodzą z LocalStorage tej przeglądarki. Zamówienia z innych urządzeń nie będą widoczne. Zmiany statusu są lokalne.</p>
+ </section>
+</main>
+
+<script>
+const DEMO_PASSWORD="CRYSTAL-DEMO-2026";
+let orders=[];
+
+function login(){
+ const value=document.getElementById("password").value;
+ if(value!==DEMO_PASSWORD){
+  alert("Nieprawidłowe hasło demonstracyjne.");
+  return;
+ }
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("logout").classList.remove("hidden");
+ loadOrders();
+}
+function logout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ document.getElementById("logout").classList.add("hidden");
+ document.getElementById("password").value="";
+}
+function loadOrders(){
+ try{
+  orders=JSON.parse(localStorage.getItem("crystal_orders")||"[]");
+  if(!Array.isArray(orders))orders=[];
+ }catch(e){orders=[]}
+ renderOrders();
+}
+function saveOrders(){
+ localStorage.setItem("crystal_orders",JSON.stringify(orders));
+}
+function money(value){
+ return Number(value).toLocaleString("pl-PL",{style:"currency",currency:"PLN"});
+}
+function renderOrders(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filter=document.getElementById("filter").value;
+ document.getElementById("allCount").textContent=orders.length;
+ document.getElementById("pendingCount").textContent=orders.filter(x=>x.status==="Oczekuje na płatność").length;
+ document.getElementById("doneCount").textContent=orders.filter(x=>x.status==="Zrealizowane").length;
+ document.getElementById("sumValue").textContent=money(orders.reduce((s,x)=>s+Number(x.total||0),0));
+
+ const filtered=orders.filter(x=>{
+  const matches=(x.nick+" "+x.id).toLowerCase().includes(search);
+  return matches&&(filter==="all"||x.status===filter);
+ });
+ const root=document.getElementById("orders");
+ if(!filtered.length){
+  root.innerHTML='<div class="empty">Brak zamówień do wyświetlenia.</div>';
+  return;
+ }
+ root.innerHTML=filtered.map(order=>{
+  const index=orders.findIndex(x=>x.id===order.id);
+  const items=(order.products||[]).map(p=>p.name+" × "+p.qty+" ("+p.mode+")").join("<br>");
+  return `
+   <article class="order">
+    <div class="order-top">
+     <h3>${safe(order.id)}</h3>
+     <span class="status">${safe(order.status)}</span>
+    </div>
+    <p>
+     Nick: ${safe(order.nick)}<br>
+     Data: ${safe(order.date)}<br>
+     Płatność: ${safe(order.payment)}<br>
+     Produkty:<br>${items}<br>
+     Suma: <strong>${money(order.total)}</strong>
+    </p>
+    <div class="actions">
+     <button onclick="changeStatus(${index},'Opłacone')">OPŁACONE</button>
+     <button onclick="changeStatus(${index},'Zrealizowane')">ZREALIZOWANE</button>
+     <button class="secondary" onclick="changeStatus(${index},'Oczekuje na płatność')">OCZEKUJĄCE</button>
+     <button class="danger" onclick="changeStatus(${index},'Anulowane')">ANULUJ</button>
+    </div>
+   </article>`;
+ }).join("");
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+function changeStatus(index,status){
+ if(!orders[index])return;
+ orders[index].status=status;
+ saveOrders();
+ renderOrders();
+}
+</script>
+</body>
+</html>
